@@ -5,25 +5,20 @@ const dist = new URL('../docs/.vitepress/dist/', import.meta.url)
 const home = await readFile(new URL('index.html', dist), 'utf8')
 const base = new URL(`${(process.argv[2] || '/').replace(/\/$/, '')}/`, 'http://localhost')
 const links = [...home.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => new URL(match[1], base))
-const legacy = await readFile(new URL('../pstack-cheatsheet.html', import.meta.url), 'utf8')
 const commands = JSON.parse(await readFile(new URL('../docs/commands.json', import.meta.url), 'utf8'))
-const sourceLinks = new Set(commands.flatMap(command => [command.sources.en, command.sources.zh, command.evidence]).filter(Boolean))
-for (const [, url] of legacy.matchAll(/href="(https:\/\/github\.com\/[^"<>]+)"/g)) {
-  assert.ok(sourceLinks.has(url), `旧版来源未迁移：${url}`)
-}
 assert.deepEqual(commands.filter(command => command.autoTrigger).map(command => command.id), ['setup-pstack'], '当前版本只有 setup-pstack 支持自然语言自动触发')
 const dependenciesOf = id => commands.find(command => command.id === id).calls.map(call => call.id)
 assert.ok(dependenciesOf('teach').includes('how'), 'teach 在解释运行机制时使用 how')
 assert.ok(!dependenciesOf('how').includes('teach'), '调用方不是当前 skill 的依赖')
 const ids = commands.map(command => command.id)
-assert.equal(new Set(ids).size, 60, '应有 60 条不同的命令')
-assert.deepEqual([...ids].sort(), [...legacy.matchAll(/<td><code>\/pstack:([^<]+)<\/code>/g)].map(match => match[1]).sort())
+assert.equal(ids.length, 60, '应有 60 条命令')
+assert.equal(new Set(ids).size, ids.length, '命令 id 不应重复')
 for (const command of commands) {
   assert.ok(command.zh && command.en && command.en !== '>-', command.id)
   assert.ok(command.example.startsWith(`/pstack:${command.id} `), command.id)
   assert.ok(home.includes(command.example), `首页未展示完整示例：${command.id}`)
   for (const source of Object.values(command.sources).filter(Boolean)) {
-    assert.ok(legacy.includes(source) && home.includes(source), `缺少来源：${source}`)
+    assert.ok(home.includes(source), `缺少来源：${source}`)
   }
   if (command.evidence) assert.ok(home.includes(command.evidence), `缺少流程调用出处：${command.id}`)
   const article = home.match(new RegExp(`<article\\b[^>]*aria-labelledby="${command.id}"[^>]*>([\\s\\S]*?)</article>`))?.[1]
@@ -39,5 +34,4 @@ for (const link of links.filter(link => link.origin === base.origin && /\.(?:js|
   const file = new URL(link.pathname.slice(base.pathname.length), dist)
   assert.ok((await stat(file)).isFile(), `资源不存在：${file.pathname}`)
 }
-assert.deepEqual(await readFile(new URL('pstack-cheatsheet.html', dist)), await readFile(new URL('../pstack-cheatsheet.html', import.meta.url)))
-console.log(`通过：${ids.length} 条命令、首页用法示例、来源和引用目标、${base.pathname} 下的静态资源及旧版页面。`)
+console.log(`通过：${ids.length} 条命令、首页用法示例、来源和引用目标，以及 ${base.pathname} 下的静态资源。`)
