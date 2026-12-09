@@ -1,10 +1,11 @@
 {
-  "name": "pstack-docs",
+  "name": "pstack-quickref",
   "private": true,
   "scripts": {
     "build": "vitepress build docs",
     "dev": "vitepress dev docs",
-    "preview": "vitepress preview docs"
+    "preview": "vitepress preview docs",
+    "verify": "vitepress build docs --base /pstack-quickref/ && node scripts/check-site.mjs /pstack-quickref/"
   },
   "devDependencies": {
     "vitepress": "1.6.4"
