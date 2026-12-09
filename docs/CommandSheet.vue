@@ -139,7 +139,6 @@ onUnmounted(() => window.removeEventListener('hashchange', revealTarget))
   </main>
 </template>
 
-<style scoped src="./sheet-intro.css"></style>
 <style scoped>
 .sheet { color: var(--vp-c-text-1); overflow-wrap: anywhere; }
 .filters { padding: clamp(16px, 3vw, 24px); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 14px; }

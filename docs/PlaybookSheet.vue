@@ -46,7 +46,6 @@ function reset() {
   </main></div>
 </template>
 
-<style scoped src="./sheet-intro.css"></style>
 <style scoped>
 .directory { background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); }
 code, .peek, .languages { font-family: var(--vp-font-family-mono); }
