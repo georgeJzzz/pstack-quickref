@@ -1,7 +1,7 @@
 <script setup>
 import { withBase } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import commands from './commands.json'
+import commands from '../../../commands.json'
 
 const query = ref('')
 const kind = ref('')

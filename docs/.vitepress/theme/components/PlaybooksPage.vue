@@ -1,8 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import records from './playbooks.json'
-import commands from './commands.json'
+import records from '../../../playbooks.json'
+import commands from '../../../commands.json'
 
 const query = ref('')
 const group = ref('')
