@@ -1,0 +1,302 @@
+[
+  {
+    "group": "实现与交付",
+    "id": "feature",
+    "title": "开发功能",
+    "when": "新增或改变产品行为",
+    "output": "经过验证的功能改动",
+    "skills": [
+      "architect",
+      "arena",
+      "how",
+      "interrogate",
+      "principle-model-the-domain",
+      "principle-separate-before-serializing-shared-state",
+      "principle-sequence-verifiable-units"
+    ]
+  },
+  {
+    "group": "实现与交付",
+    "id": "bug-fix",
+    "title": "修复缺陷",
+    "when": "已有可复现的错误",
+    "output": "有运行证据的修复",
+    "skills": [
+      "architect",
+      "how",
+      "interrogate",
+      "tdd",
+      "why",
+      "principle-sequence-verifiable-units"
+    ]
+  },
+  {
+    "group": "实现与交付",
+    "id": "refactoring",
+    "title": "重构",
+    "when": "调整代码结构并保持行为一致",
+    "output": "经过行为验证的结构改动",
+    "skills": [
+      "architect",
+      "figure-it-out",
+      "how",
+      "principle-foundational-thinking",
+      "principle-laziness-protocol",
+      "principle-migrate-callers-then-delete-legacy-apis",
+      "principle-minimize-reader-load",
+      "principle-model-the-domain",
+      "principle-prove-it-works",
+      "principle-redesign-from-first-principles",
+      "principle-sequence-verifiable-units",
+      "principle-subtract-before-you-add"
+    ]
+  },
+  {
+    "group": "实现与交付",
+    "id": "perf-issue",
+    "title": "修复性能问题",
+    "when": "针对一次可测量的变慢",
+    "output": "与基线对照的修复结果",
+    "skills": [
+      "architect",
+      "benchmark-checklist",
+      "how",
+      "principle-sequence-verifiable-units"
+    ]
+  },
+  {
+    "group": "实现与交付",
+    "id": "hillclimb",
+    "title": "持续优化指标",
+    "when": "围绕一个指标反复实验",
+    "output": "逐轮测量与保留的改进",
+    "skills": [
+      "benchmark-checklist",
+      "how",
+      "show-me-your-work",
+      "principle-build-the-lever",
+      "principle-guard-the-context-window",
+      "principle-laziness-protocol",
+      "principle-prove-it-works",
+      "principle-separate-before-serializing-shared-state",
+      "principle-sequence-verifiable-units"
+    ]
+  },
+  {
+    "group": "实现与交付",
+    "id": "prototype",
+    "title": "制作原型",
+    "when": "比较设计或验证交互",
+    "output": "一次性原型与设计建议",
+    "skills": [
+      "principle-exhaust-the-design-space"
+    ]
+  },
+  {
+    "group": "实现与交付",
+    "id": "visual-parity",
+    "title": "视觉对齐",
+    "when": "迁移样式时需要复现基线",
+    "output": "截图差异验证结果",
+    "skills": [
+      "principle-separate-before-serializing-shared-state"
+    ]
+  },
+  {
+    "group": "诊断与取证",
+    "id": "investigation",
+    "title": "只读调查",
+    "when": "想弄清系统如何工作或比较方案",
+    "output": "带出处的解释或建议",
+    "skills": [
+      "how",
+      "unslop",
+      "why"
+    ]
+  },
+  {
+    "group": "诊断与取证",
+    "id": "runtime-forensics",
+    "title": "运行时取证",
+    "when": "需要观测正在运行的进程",
+    "output": "基于现场数据的诊断",
+    "skills": [
+      "principle-guard-the-context-window"
+    ]
+  },
+  {
+    "group": "诊断与取证",
+    "id": "trace-forensics",
+    "title": "分析已有追踪记录",
+    "when": "手上已有 CPU profile、trace 或堆快照",
+    "output": "从已有记录定位问题的诊断",
+    "skills": [
+      "principle-guard-the-context-window"
+    ]
+  },
+  {
+    "group": "技能与评测",
+    "id": "authoring-a-skill",
+    "title": "编写或修改技能",
+    "when": "需要编写技能说明",
+    "output": "校验过的 SKILL.md",
+    "skills": [
+      "principle-encode-lessons-in-structure",
+      "create-skill"
+    ]
+  },
+  {
+    "group": "技能与评测",
+    "id": "eval",
+    "title": "评测",
+    "when": "验证提示词或技能修改的效果",
+    "output": "对照实验结果",
+    "skills": [
+      "arena"
+    ]
+  },
+  {
+    "group": "PR 流程",
+    "id": "opening-a-pr",
+    "title": "创建 PR",
+    "when": "改动已准备提交评审",
+    "output": "可供评审的 PR",
+    "skills": [
+      "interrogate",
+      "no-comments",
+      "technical-writing",
+      "unslop",
+      "deslop"
+    ]
+  },
+  {
+    "group": "PR 流程",
+    "id": "babysit",
+    "title": "跟进 PR",
+    "when": "需要处理 CI、冲突或评审讨论",
+    "output": "可合并状态或待决事项",
+    "skills": []
+  },
+  {
+    "group": "PR 流程",
+    "id": "shipping",
+    "title": "合入改动",
+    "when": "叠放的 PR 已通过 CI，等待验证并合入",
+    "output": "从底层开始合入已独立验证的连续部分",
+    "skills": [
+      "control-ui",
+      "control-cli"
+    ]
+  },
+  {
+    "group": "自动化与长任务",
+    "id": "autonomous-run",
+    "title": "自主运行",
+    "when": "单个长任务有明确退出条件",
+    "output": "达成条件的结果与证据",
+    "skills": [
+      "show-me-your-work",
+      "principle-sequence-verifiable-units"
+    ]
+  },
+  {
+    "group": "自动化与长任务",
+    "id": "orchestrate",
+    "title": "编排长期项目",
+    "when": "多天项目需要协调多个负责人",
+    "output": "分阶段推进的项目与决策记录",
+    "skills": [
+      "arena",
+      "show-me-your-work",
+      "swarm",
+      "principle-encode-lessons-in-structure",
+      "principle-separate-before-serializing-shared-state",
+      "control-ui",
+      "control-cli"
+    ]
+  },
+  {
+    "group": "自动化与长任务",
+    "id": "autopilot-full",
+    "title": "自动推进至合并",
+    "when": "多个独立 PR 需要分别验证和合并",
+    "output": "独立验证并合并的 PR",
+    "skills": [
+      "ketchup",
+      "no-comments",
+      "show-me-your-work",
+      "swarm",
+      "control-ui",
+      "control-cli",
+      "deslop"
+    ]
+  },
+  {
+    "group": "自动化与长任务",
+    "id": "autopilot-stack",
+    "title": "自动构建 PR 栈",
+    "when": "希望将关联改动交给操作者合入",
+    "output": "已验证、按依赖排列的 PR 栈",
+    "skills": [
+      "ketchup"
+    ]
+  },
+  {
+    "group": "会话与计划",
+    "id": "session-pickup",
+    "title": "接手会话",
+    "when": "接续之前的会话或分支",
+    "output": "恢复的进度与下一步",
+    "skills": [
+      "principle-guard-the-context-window",
+      "principle-prove-it-works"
+    ]
+  },
+  {
+    "group": "会话与计划",
+    "id": "pause-safely",
+    "title": "安全暂停",
+    "when": "明确要求暂停进行中的工作",
+    "output": "可接续的检查点",
+    "skills": [
+      "show-me-your-work"
+    ]
+  },
+  {
+    "group": "会话与计划",
+    "id": "multi-phase-plan",
+    "title": "制定多阶段计划",
+    "when": "改动跨阶段或多个 PR",
+    "output": "包含验收依据的实施计划",
+    "skills": [
+      "interrogate",
+      "no-comments",
+      "show-me-your-work",
+      "swarm",
+      "technical-writing",
+      "unslop",
+      "why",
+      "principle-encode-lessons-in-structure",
+      "principle-guard-the-context-window",
+      "principle-never-block-on-the-human",
+      "principle-prove-it-works",
+      "principle-sequence-verifiable-units",
+      "control-ui",
+      "control-cli",
+      "deslop"
+    ]
+  },
+  {
+    "group": "清理",
+    "id": "worktree-cleanup",
+    "title": "清理工作区",
+    "when": "需要回收 worktree 或模拟器空间",
+    "output": "盘点与安全清理结果",
+    "skills": [
+      "principle-build-the-lever",
+      "principle-encode-lessons-in-structure",
+      "principle-guard-the-context-window",
+      "principle-prove-it-works"
+    ]
+  }
+]

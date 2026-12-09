@@ -1,4 +1,5 @@
 <script setup>
+import { withBase } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import commands from './commands.json'
 
@@ -117,6 +118,7 @@ onUnmounted(() => window.removeEventListener('hashchange', revealTarget))
           <span v-else class="mode" :class="mode" :title="mode === 'auto' ? '描述相应任务即可触发' : '未出现在其他流程中，手动输入使用'">{{ invocationLabels[mode] }}</span>
         </template>
       </div>
+      <a v-if="command.id === 'poteto-mode'" :href="withBase('/playbooks.html')">查看 Playbook 流程目录</a>
       <p class="zh">{{ command.zh }}<a v-if="command.sources.zh" class="src" :href="command.sources.zh" title="中文来源">中文源</a><span v-else class="src muted" title="中文仓库尚未收录">本表补译</span></p>
       <p lang="en" class="en">{{ command.en }}<a class="src" :href="command.sources.en" title="English source">英文源</a></p>
       <div class="topics"><span v-for="tag in command.tags" :key="tag" class="tag">{{ tag }}</span></div>
