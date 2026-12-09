@@ -1,7 +1,8 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import commands from './commands.json'
+import { computed, ref } from 'vue'
+import { commands } from '../../../data/index.js'
+import { useHashReveal } from '../composables/useHashReveal.js'
 
 const query = ref('')
 const kind = ref('')
@@ -39,22 +40,11 @@ function reset() {
   selectedTags.value = []
 }
 
-async function revealTarget() {
-  const id = window.location.hash.slice(1)
-  if (!ids.has(id)) return
-  if (!matches.value.some(command => command.id === id)) reset()
-  await nextTick()
-  const title = document.getElementById(id)
-  title?.focus({ preventScroll: true })
-  title?.scrollIntoView({ block: 'start' })
-}
-
-function follow(event, id) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  event.preventDefault()
-  if (window.location.hash !== `#${id}`) window.location.hash = id
-  else revealTarget()
-}
+const { follow } = useHashReveal({
+  ids,
+  isVisible: id => matches.value.some(command => command.id === id),
+  reset
+})
 
 const feedback = ref({ id: '', text: '' })
 async function copyExample(command) {
@@ -65,12 +55,6 @@ async function copyExample(command) {
     feedback.value = { id: command.id, text: '请选中示例并复制' }
   }
 }
-
-onMounted(() => {
-  revealTarget()
-  window.addEventListener('hashchange', revealTarget)
-})
-onUnmounted(() => window.removeEventListener('hashchange', revealTarget))
 </script>
 
 <template>
@@ -139,7 +123,6 @@ onUnmounted(() => window.removeEventListener('hashchange', revealTarget))
   </main>
 </template>
 
-<style scoped src="./sheet-intro.css"></style>
 <style scoped>
 .sheet { color: var(--vp-c-text-1); overflow-wrap: anywhere; }
 .filters { padding: clamp(16px, 3vw, 24px); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 14px; }

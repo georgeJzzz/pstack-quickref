@@ -1,8 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import records from './playbooks.json'
-import commands from './commands.json'
+import { commands, playbooks as records } from '../../../data/index.js'
 
 const query = ref('')
 const group = ref('')
@@ -46,7 +45,6 @@ function reset() {
   </main></div>
 </template>
 
-<style scoped src="./sheet-intro.css"></style>
 <style scoped>
 .directory { background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); }
 code, .peek, .languages { font-family: var(--vp-font-family-mono); }

@@ -5,7 +5,7 @@ description: 搜索 pstack 命令的中英文用途，复制完整示例，查�
 ---
 
 <script setup>
-import CommandSheet from './CommandSheet.vue'
+import CommandSheet from './.vitepress/theme/components/CommandsPage.vue'
 </script>
 
 <CommandSheet />

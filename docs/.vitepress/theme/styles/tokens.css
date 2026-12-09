@@ -1,0 +1,4 @@
+:root {
+  --pstack-content-width: 1040px;
+  --pstack-gutter: clamp(16px, 4vw, 48px);
+}
