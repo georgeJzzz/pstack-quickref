@@ -139,10 +139,9 @@ onUnmounted(() => window.removeEventListener('hashchange', revealTarget))
   </main>
 </template>
 
+<style scoped src="./sheet-intro.css"></style>
 <style scoped>
-.sheet { max-width: 1040px; margin: 0 auto; padding: clamp(32px, 6vw, 80px) clamp(16px, 4vw, 48px) 80px; color: var(--vp-c-text-1); overflow-wrap: anywhere; }
-.intro h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 720; letter-spacing: -.045em; line-height: 1.12; }
-.intro p { margin: 14px 0 28px; color: var(--vp-c-text-2); }
+.sheet { color: var(--vp-c-text-1); overflow-wrap: anywhere; }
 .filters { padding: clamp(16px, 3vw, 24px); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 14px; }
 .controls { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 12px; }
 .controls label, legend { font-size: 13px; font-weight: 600; }
