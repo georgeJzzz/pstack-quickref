@@ -1,0 +1,52 @@
+[
+  {
+    "id": "unify-sheet-layout",
+    "date": "2026-12-09",
+    "type": "site",
+    "title": "统一命令速查与 Playbook 的主题和排版",
+    "summary": "两页共用同一套主题变量、正文尺寸与内容宽度，深色模式不再出现固定浅色卡片。",
+    "links": [
+      { "label": "提交 a060413", "href": "https://github.com/georgeJzzz/pstack-quickref/commit/a0604136c148ae9bff02f271c8dc4727c1cb9bd2" }
+    ]
+  },
+  {
+    "id": "playbook-directory",
+    "date": "2026-12-09",
+    "type": "site",
+    "title": "发布 Playbook 流程目录",
+    "summary": "新增 23 条流程的检索页，可从命令速查导航进入，支持按分组和关键词筛选。",
+    "links": [
+      { "label": "提交 86a7a41", "href": "https://github.com/georgeJzzz/pstack-quickref/commit/86a7a41db685a9616f015cfdbc49d78420d911d4" }
+    ]
+  },
+  {
+    "id": "rename-pstack-quickref",
+    "date": "2026-12-09",
+    "type": "site",
+    "title": "站点更名为 pstack-quickref",
+    "summary": "调整部署路径并验证新的 GitHub Pages 地址。",
+    "links": [
+      { "label": "提交 c832925", "href": "https://github.com/georgeJzzz/pstack-quickref/commit/c8329253faca26d7988fbe87ca7c9d1a0a06a207" }
+    ]
+  },
+  {
+    "id": "merge-cheatsheet",
+    "date": "2026-12-09",
+    "type": "site",
+    "title": "命令速查并入 VitePress 首页",
+    "summary": "速查表成为站点首页，并保留原有的来源与技能依赖信息。",
+    "links": [
+      { "label": "提交 9278558", "href": "https://github.com/georgeJzzz/pstack-quickref/commit/9278558" }
+    ]
+  },
+  {
+    "id": "first-release",
+    "date": "2026-12-08",
+    "type": "site",
+    "title": "首次发布中英命令速查表",
+    "summary": "收录 60 条 pstack 命令的中英文用途、完整示例和技能依赖。",
+    "links": [
+      { "label": "提交 37125b4", "href": "https://github.com/georgeJzzz/pstack-quickref/commit/37125b4" }
+    ]
+  }
+]
