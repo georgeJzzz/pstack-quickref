@@ -1,12 +1,11 @@
 ---
-layout: home
-hero:
-  name: pstack
-  text: 命令速查表
-  tagline: 对照中英文说明，查找 pstack 命令的用途。
-  actions:
-    - theme: brand
-      text: 打开中英命令速查表
-      link: /pstack-cheatsheet.html
-      target: _self
+layout: page
+title: pstack 中英命令速查
+description: 搜索 pstack 命令的中英文用途，复制完整示例，查看触发方式以及每个 skill 执行时用到的其他技能。
 ---
+
+<script setup>
+import CommandSheet from './CommandSheet.vue'
+</script>
+
+<CommandSheet />

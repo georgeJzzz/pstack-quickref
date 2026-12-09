@@ -1,0 +1,1542 @@
+[
+  {
+    "id": "architect",
+    "zh": "写代码前先勾出类型、签名和模块结构，实现时也一直跟着。",
+    "en": "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.",
+    "example": "/pstack:architect 为订单批量导出设计请求类型、分页接口和文件写入模块。",
+    "kind": "tool",
+    "tags": [
+      "方案设计",
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/architect/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "arena",
+        "note": "草拟设计时并行比较候选方案"
+      },
+      {
+        "id": "how",
+        "note": "设计前梳理要接入的系统，推翻草图重做时再查一次；全新且无需集成的项目可跳过前期调查"
+      },
+      {
+        "id": "why",
+        "note": "设计改变模块归属或分层时，追溯现有结构的理由"
+      },
+      {
+        "id": "interrogate",
+        "note": "实施前需要对综合草图进行对抗性评审时"
+      },
+      {
+        "id": "principle-exhaust-the-design-space",
+        "note": "综合方案前至少比较两种不同结构"
+      },
+      {
+        "id": "principle-foundational-thinking",
+        "note": "先单独交付接口和骨架时"
+      },
+      {
+        "id": "principle-outcome-oriented-execution",
+        "note": "填充骨架时处理计划内的暂时性破坏"
+      },
+      {
+        "id": "principle-redesign-from-first-principles",
+        "note": "实现反复受阻、需要重新设计时"
+      },
+      {
+        "id": "principle-fix-root-causes",
+        "note": "实现反复受阻时，检查设计缺陷的根因"
+      },
+      {
+        "id": "principle-subtract-before-you-add",
+        "note": "重做草图时先删掉多余结构"
+      },
+      {
+        "id": "principle-separate-before-serializing-shared-state",
+        "note": "候选设计中有多个写入方时"
+      },
+      {
+        "id": "principle-encode-lessons-in-structure",
+        "note": "候选设计用类型或检查表达约束时"
+      },
+      {
+        "id": "principle-boundary-discipline",
+        "note": "候选设计划分输入边界时"
+      },
+      {
+        "id": "principle-make-operations-idempotent",
+        "note": "候选设计涉及重试或中断时"
+      },
+      {
+        "id": "principle-laziness-protocol",
+        "note": "候选方案的调用链跨越过多文件时"
+      },
+      {
+        "id": "principle-minimize-reader-load",
+        "note": "候选方案的调用链难以追踪时"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "arena",
+    "zh": "让 N 个候选并行做同一件事，挑一个当底，再把落选方案里最好的部分嫁进去。",
+    "en": "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it.",
+    "example": "/pstack:arena 分别用倒排索引和前缀树实现命令搜索，用同一组查询比较结果。",
+    "kind": "tool",
+    "tags": [
+      "方案设计",
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/arena/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "派发子代理时，按 Subagents 一节选择推理强度和速度"
+      },
+      {
+        "id": "principle-separate-before-serializing-shared-state",
+        "note": "为每个候选方案分配独立输出位置"
+      },
+      {
+        "id": "principle-redesign-from-first-principles",
+        "note": "把其他候选方案的优点整合到选定方案时"
+      },
+      {
+        "id": "principle-prove-it-works",
+        "note": "验证综合后的实际产物时"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "automate-me",
+    "zh": "把个人工作习惯整理成可复用的模式技能。",
+    "en": "Turn personal working habits into a reusable mode skill.",
+    "example": "/pstack:automate-me 把我最近三次发布前核对变更日志的做法整理成个人技能。",
+    "kind": "tool",
+    "tags": [
+      "配置入门",
+      "复盘改进"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/automate-me/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/automate-me/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "unslop",
+        "note": "编写个人技能时"
+      },
+      {
+        "id": "poteto-mode",
+        "note": "调查历史时按 Subagents 一节分工，编写个人模式时参考规则粒度"
+      }
+    ],
+    "evidence": null,
+    "externalSkills": [
+      {
+        "id": "create-skill",
+        "note": "按 Cursor 内置技能编写个人模式及其 frontmatter"
+      }
+    ]
+  },
+  {
+    "id": "benchmark-checklist",
+    "zh": "汇报或依据自己测到的性能数字行动前，先核一遍：瓶颈、调优、上限、错误、能否复现、是否相关，以及测到的是不是真工作。跑 benchmark，或要汇报提速、回退时用。",
+    "en": "Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it.",
+    "example": "/pstack:benchmark-checklist 复核导入器快了两倍的测量，检查两次是否写入了相同数量的记录。",
+    "kind": "tool",
+    "tags": [
+      "故障排查",
+      "测试验证",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/benchmark-checklist/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "编写 PR 描述时沿用 Opening a PR 对主要性能数字的要求"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "blast-radius",
+    "zh": "上线前找出改动在 diff 之外还可能弄坏什么，用真跑代码证明它之所以安全靠的那条事实，别只写分析。",
+    "en": "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up.",
+    "example": "/pstack:blast-radius 检查修改默认时区会影响哪些报表，用跨日订单验证结算日期。",
+    "kind": "tool",
+    "tags": [
+      "测试验证",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/blast-radius/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "arena",
+        "note": "改动范围较大时"
+      },
+      {
+        "id": "unslop",
+        "note": "撰写评估结果时"
+      },
+      {
+        "id": "why",
+        "note": "复用第 2 步查 PR 和提交，并按其证据规则核对风险"
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": "bro",
+    "zh": "用大白话重说上一条，别甩术语。",
+    "en": "Restate the last message in plain human language, with no jargon.",
+    "example": "/pstack:bro 用客服同事听得懂的话解释上一条关于缓存失效的说明。",
+    "kind": "tool",
+    "tags": [
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/bro/SKILL.md"
+    },
+    "calls": [],
+    "evidence": null
+  },
+  {
+    "id": "correct",
+    "zh": "找出本仓库里代理老犯的错，让每一种再也犯不成。先动架构，再靠类型，再加一条报错里写明怎么改的 lint，然后测试，文档放最后。每项检查都要用一次真实旧错证明它会失败。操作者每纠正你一次，就再做一轮。",
+    "en": "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you.",
+    "example": "/pstack:correct 检查仓库里反复出现的金额舍入错误，用类型或检查规则防止再犯。",
+    "kind": "tool",
+    "tags": [
+      "故障排查",
+      "复盘改进"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/correct/SKILL.md"
+    },
+    "calls": [],
+    "evidence": null
+  },
+  {
+    "id": "create-formal-verification-skill",
+    "zh": "为竞态、不变量等难以通过常规测试覆盖的问题创建形式化验证技能。",
+    "en": "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits.",
+    "example": "/pstack:create-formal-verification-skill 为余额转账创建项目验证技能，证明并发转账前后总余额相等。",
+    "kind": "tool",
+    "tags": [
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "zh": null
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md",
+    "externalSkills": [
+      {
+        "id": "项目的形式化验证技能",
+        "note": "交付前按新生成的项目技能验证故意破坏属性的临时改动"
+      }
+    ]
+  },
+  {
+    "id": "create-verification-skill",
+    "zh": "生成本项目的验证 skill，像用户那样操作应用，不限语言、框架或平台。",
+    "en": "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform.",
+    "example": "/pstack:create-verification-skill 为笔记应用创建验证技能，覆盖新建、保存和重新打开笔记。",
+    "kind": "tool",
+    "tags": [
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/create-verification-skill/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md",
+    "externalSkills": [
+      {
+        "id": "verify-<app>",
+        "note": "交付前按新生成的项目技能实际启动应用、操作一个功能并清理"
+      }
+    ]
+  },
+  {
+    "id": "figure-it-out",
+    "zh": "没有更贴的 playbook 时，设计一份事后查得清的 playbook：大迁移、多块大改，或等人离开后再审的工作。按任务调节松紧，循环验证假设，记下决策。",
+    "en": "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions.",
+    "example": "/pstack:figure-it-out 为十个服务迁移账号标识制定分阶段计划，列出每阶段的验收证据。",
+    "kind": "tool",
+    "tags": [
+      "方案设计",
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/figure-it-out/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "architect",
+        "note": "涉及难以撤销的设计决策时"
+      },
+      {
+        "id": "show-me-your-work",
+        "note": "记录执行过程时"
+      },
+      {
+        "id": "principle-prove-it-works",
+        "note": "把完成标准写成可验证的条件"
+      },
+      {
+        "id": "principle-never-block-on-the-human",
+        "note": "可逆决定自行推进，多小时任务先同步一次"
+      },
+      {
+        "id": "principle-foundational-thinking",
+        "note": "拆分工作时先安排骨架和验证"
+      },
+      {
+        "id": "principle-laziness-protocol",
+        "note": "设计已定的机械任务跳过额外设计竞赛"
+      },
+      {
+        "id": "principle-separate-before-serializing-shared-state",
+        "note": "为并行任务分配独立工作区或分支"
+      },
+      {
+        "id": "principle-sequence-verifiable-units",
+        "note": "每个工作单元验证通过后再开始下一项"
+      },
+      {
+        "id": "principle-encode-lessons-in-structure",
+        "note": "把反复出现的纠正写成可执行检查"
+      },
+      {
+        "id": "poteto-mode",
+        "note": "开始时读取原则索引，分工时复用 Subagents 一节"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "how",
+    "zh": "追踪代码如何运行，找出功能归属和修改位置。",
+    "en": "Trace how code works and where a change belongs.",
+    "example": "/pstack:how 追踪用户点击导出后，筛选条件如何传到 CSV 生成器。",
+    "kind": "tool",
+    "tags": [
+      "代码理解"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/how/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "派发子代理时，按 Subagents 一节选择推理强度和速度"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md"
+  },
+  {
+    "id": "in-your-own-words",
+    "zh": "用自己的话复述你理解的用户目标，以及他们要解决的问题。",
+    "en": "Restate in your own words what you think the user's goals are and what problem they're trying to solve.",
+    "example": "/pstack:in-your-own-words 用自己的话复述这次离线搜索需求，说明用户断网后要完成什么。",
+    "kind": "tool",
+    "tags": [
+      "需求澄清"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/in-your-own-words/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md"
+  },
+  {
+    "id": "interrogate",
+    "zh": "让多个评审者独立质疑改动，查找能成立的缺陷。",
+    "en": "Subject a diff to independent adversarial reviews.",
+    "example": "/pstack:interrogate 独立评审当前订单取消改动，重点检查退款重试会不会重复入账。",
+    "kind": "tool",
+    "tags": [
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/interrogate/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "in-your-own-words",
+        "note": "interrogate 先复述改动意图"
+      },
+      {
+        "id": "arena",
+        "note": "复用 A 阶段第 3、4 步和 B 阶段，独立分派评审"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "ketchup",
+    "zh": "用几句白话和少量示意图，补上你上一条之后对话里发生了什么。每个待拍板的点只给够做决定的背景。",
+    "en": "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone.",
+    "example": "/pstack:ketchup 汇总我离开后搜索分页修了哪些问题，列出还等我决定的事项。",
+    "kind": "tool",
+    "tags": [
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/ketchup/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "bro",
+        "note": "写进展回顾时采用其短句和白话风格"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup-video/SKILL.md"
+  },
+  {
+    "id": "ketchup-video",
+    "zh": "用带字幕的短视频回顾进展，并在视频下方列出待决定事项。",
+    "en": "Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it.",
+    "example": "/pstack:ketchup-video 用带字幕的短视频回顾这次结算页改版，并列出待我确认的问题。",
+    "kind": "tool",
+    "tags": [
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup-video/SKILL.md",
+      "zh": null
+    },
+    "calls": [
+      {
+        "id": "ketchup",
+        "note": "ketchup-video 读取其回顾步骤"
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": "maintain-formal-verification-skill",
+    "zh": "代码变更后更新并重跑形式化验证，区分模型过时和代码缺陷。",
+    "en": "Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code.",
+    "example": "/pstack:maintain-formal-verification-skill 对照新增的退款状态更新订单模型，并重新检查原有不变量。",
+    "kind": "tool",
+    "tags": [
+      "测试验证",
+      "复盘改进"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "zh": null
+    },
+    "calls": [],
+    "evidence": null,
+    "externalSkills": [
+      {
+        "id": "项目的形式化验证技能",
+        "note": "定位项目中的形式化验证技能，更新后按其步骤重新验证"
+      }
+    ]
+  },
+  {
+    "id": "maintain-verification-skill",
+    "zh": "定期巡检，让验证 skill 和功能清单（feature map）跟得上现实：每个功能并行派一个子代理读源码，一次真会话把功能走遍，最多提一个只含已验证修正的 PR。",
+    "en": "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections.",
+    "example": "/pstack:maintain-verification-skill 更新项目验证技能，实际走一遍改版后的邀请成员流程。",
+    "kind": "tool",
+    "tags": [
+      "测试验证",
+      "复盘改进"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/maintain-verification-skill/SKILL.md"
+    },
+    "calls": [],
+    "evidence": null,
+    "externalSkills": [
+      {
+        "id": "verify-<app>",
+        "note": "现场巡检时按目标项目技能启动应用并走遍功能"
+      }
+    ]
+  },
+  {
+    "id": "make-bot-ui",
+    "zh": "要搭一个通过 webhook 唤醒 Grok Bot 的自定义 UI（页面、仪表盘、按钮），或需要用户提供 webhook sender key，或要把 UI 挂到 Tailscale 时使用。",
+    "en": "Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale.",
+    "example": "/pstack:make-bot-ui 做一个运行日报按钮，让服务端通过 webhook 唤醒 Grok Bot。",
+    "kind": "tool",
+    "tags": [
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/make-bot-ui/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/make-bot-ui/SKILL.md"
+    },
+    "calls": [],
+    "evidence": null
+  },
+  {
+    "id": "no-comments",
+    "zh": "派出 Comment Sicko，修掉采纳的意见，并把注释里声称的约束落到代码里。",
+    "en": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
+    "example": "/pstack:no-comments 审查支付模块的注释，删掉重复描述代码的句子，核实剩下的约束。",
+    "kind": "tool",
+    "tags": [
+      "编码实现",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/no-comments/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "why",
+        "note": "对 IMPORTANT 或禁止删除注释的去留依据不足时，与 how 择一追溯理由"
+      },
+      {
+        "id": "architect",
+        "note": "已采纳的修复需要设计时，对整组修复只画一次草图"
+      },
+      {
+        "id": "poteto-mode",
+        "note": "派发子代理时，按 Subagents 一节选择推理强度和速度"
+      },
+      {
+        "id": "how",
+        "note": "对 IMPORTANT 或禁止删除注释的去留依据不足时，与 why 择一查明符号的行为"
+      },
+      {
+        "id": "principle-fix-root-causes",
+        "note": "在既定范围内处理已确认问题的根因"
+      },
+      {
+        "id": "principle-redesign-from-first-principles",
+        "note": "决定如何从设计上消除已确认的变通做法"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "no-prose",
+    "zh": "审查写给代理的说明，把可执行规则落实到类型、检查和测试中。",
+    "en": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation.",
+    "example": "/pstack:no-prose 审查仓库的代理说明，把发布前必须填写版本号的规则改成自动检查。",
+    "kind": "tool",
+    "tags": [
+      "编码实现",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md",
+      "zh": null
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "需要验证保留的文字时，复用 Eval 流程"
+      },
+      {
+        "id": "principle-encode-lessons-in-structure",
+        "note": "精简文字规则前"
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": "poteto-help",
+    "zh": "帮用户完成 pstack 设置、使用 /poteto-mode，并按任务挑 skill、playbook 或原则。输入 /poteto-help，后面跟上问题。",
+    "en": "Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question.",
+    "example": "/pstack:poteto-help 我想追踪搜索请求经过哪些模块，该用哪个命令？",
+    "kind": "tool",
+    "tags": [
+      "配置入门"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-help/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/poteto-help/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "poteto-help 收到明确的执行请求时"
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": "poteto-mode",
+    "zh": "描述目标和验收条件，运行匹配的工作流程。",
+    "en": "Run the playbook that fits the goal.",
+    "example": "/pstack:poteto-mode 修复筛选后翻页丢失关键词的问题，以返回上一页仍保留筛选为验收条件。",
+    "kind": "tool",
+    "tags": [
+      "需求澄清",
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/poteto-mode/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "architect",
+        "note": "设计跨函数接口时"
+      },
+      {
+        "id": "arena",
+        "note": "比较设计或实现候选时；Eval 流程复用并行候选和盲评步骤"
+      },
+      {
+        "id": "benchmark-checklist",
+        "note": "运行基准、测量性能，或依据实测数字作判断和汇报时"
+      },
+      {
+        "id": "figure-it-out",
+        "note": "大型或跨模块任务、由用户事后审阅的工作，或没有匹配的 playbook 时"
+      },
+      {
+        "id": "interrogate",
+        "note": "设计有争议时"
+      },
+      {
+        "id": "no-comments",
+        "note": "进入评审前"
+      },
+      {
+        "id": "show-me-your-work",
+        "note": "执行长任务或无人值守任务时"
+      },
+      {
+        "id": "swarm",
+        "note": "需要并行分工时"
+      },
+      {
+        "id": "tdd",
+        "note": "修复流程有低成本的本地失败测试时"
+      },
+      {
+        "id": "technical-writing",
+        "note": "编写技术文档、PR 描述或提交说明时"
+      },
+      {
+        "id": "unslop",
+        "note": "修改回复或其他文字时"
+      },
+      {
+        "id": "why",
+        "note": "调查设计动机或排查缺陷的回归历史时"
+      },
+      {
+        "id": "ketchup",
+        "note": "Autopilot 流程有影响用户的新进展时，以及最终交接时"
+      },
+      {
+        "id": "principle-attack-the-premise",
+        "note": "连续两种修法基于同一前提且验证均失败时"
+      },
+      {
+        "id": "principle-boundary-discipline",
+        "note": "接入校验、错误处理或框架适配时"
+      },
+      {
+        "id": "principle-build-the-lever",
+        "note": "非简单工作需要可重跑的工具或验证时"
+      },
+      {
+        "id": "principle-encode-lessons-in-structure",
+        "note": "同一规则或纠正反复出现时"
+      },
+      {
+        "id": "principle-exhaust-the-design-space",
+        "note": "新交互或架构决策缺少先例时"
+      },
+      {
+        "id": "principle-experience-first",
+        "note": "权衡产品体验或功能范围时"
+      },
+      {
+        "id": "principle-explain-the-number",
+        "note": "测量、采信或汇报实测数字前"
+      },
+      {
+        "id": "principle-fix-root-causes",
+        "note": "调试并定位最早出错的位置时"
+      },
+      {
+        "id": "principle-foundational-thinking",
+        "note": "写逻辑前确定核心类型、数据结构和共享状态时"
+      },
+      {
+        "id": "principle-guard-the-context-window",
+        "note": "大输出或长文件正在占满上下文时"
+      },
+      {
+        "id": "principle-laziness-protocol",
+        "note": "重构、控制改动范围或考虑增加抽象时"
+      },
+      {
+        "id": "principle-make-operations-idempotent",
+        "note": "操作可能重试、并发或中断时"
+      },
+      {
+        "id": "principle-migrate-callers-then-delete-legacy-apis",
+        "note": "旧接口仍有调用方需要迁移时"
+      },
+      {
+        "id": "principle-minimize-reader-load",
+        "note": "审查或整理难以追踪的代码时"
+      },
+      {
+        "id": "principle-model-the-domain",
+        "note": "写代码前确定数据形状，尤其是状态或分支较多时"
+      },
+      {
+        "id": "principle-never-block-on-the-human",
+        "note": "遇到已授权且可逆的决定时"
+      },
+      {
+        "id": "principle-outcome-oriented-execution",
+        "note": "规划有明确阶段的重写或迁移时"
+      },
+      {
+        "id": "principle-prove-it-works",
+        "note": "报告完成前核对真实产物"
+      },
+      {
+        "id": "principle-redesign-from-first-principles",
+        "note": "把新需求纳入既有设计时"
+      },
+      {
+        "id": "principle-separate-before-serializing-shared-state",
+        "note": "并发执行者可能写入同一状态时"
+      },
+      {
+        "id": "principle-sequence-verifiable-units",
+        "note": "拆分多步工作、批量修改或依赖顺序明确的 PR 时"
+      },
+      {
+        "id": "principle-subtract-before-you-add",
+        "note": "增加功能、重构或重写前"
+      },
+      {
+        "id": "principle-test-behavior-not-implementation",
+        "note": "编写、修改或决定保留测试时"
+      },
+      {
+        "id": "principle-type-system-discipline",
+        "note": "设计类型或带类型的函数签名时"
+      },
+      {
+        "id": "how",
+        "note": "处理非简单改动、架构决策或需要核实判断的问题时；调查流程也从 how 开始"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-help/SKILL.md",
+    "externalSkills": [
+      {
+        "id": "create-skill",
+        "note": "编写面向代理的说明或撰写、修改技能时，按 Cursor 内置技能执行"
+      },
+      {
+        "id": "deslop",
+        "note": "提交前运行 cursor-team-kit 的清理技能"
+      },
+      {
+        "id": "control-cli",
+        "note": "交付或复现 CLI、TUI 行为时，用 cursor-team-kit 操作终端界面"
+      },
+      {
+        "id": "control-ui",
+        "note": "交付或复现浏览器、Electron、Web 界面行为时，用 cursor-team-kit 操作界面"
+      },
+      {
+        "id": "项目的模拟器操作技能",
+        "note": "多阶段计划涉及原生移动端时，用项目已有技能驱动模拟器"
+      }
+    ]
+  },
+  {
+    "id": "recall",
+    "zh": "从你自己的聊天历史、现场状态和共享记录（用户报告、既往修复、事故）重建近期上下文，交回一份短简报。",
+    "en": "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief.",
+    "example": "/pstack:recall 从上次会话和当前分支还原 CSV 导入修复进度，找出下一项待验证的改动。",
+    "kind": "tool",
+    "tags": [
+      "代码理解",
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/recall/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "unslop",
+        "note": "撰写工作简报时"
+      },
+      {
+        "id": "poteto-mode",
+        "note": "接续某次指定会话时转入 Session pickup；并行调查聊天记录时复用 Subagents 一节"
+      },
+      {
+        "id": "automate-me",
+        "note": "请求是将工作习惯整理成技能时转交"
+      },
+      {
+        "id": "why",
+        "note": "主题涉及功能、文件、子系统或缺陷时，复用分来源调查步骤查共享记录"
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": "reflect",
+    "zh": "对当前对话并行开三个评审子代理，提炼经验，每条落到现有 skill 的一处修改。用户说 reflect 时用。",
+    "en": "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill.",
+    "example": "/pstack:reflect 回顾这次漏测空文件的过程，找出项目验证技能需要补充的步骤。",
+    "kind": "tool",
+    "tags": [
+      "复盘改进"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/reflect/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "派发子代理时，按 Subagents 一节选择推理强度和速度"
+      },
+      {
+        "id": "principle-encode-lessons-in-structure",
+        "note": "整理评审结论时，将更适合用检查实现的建议移入待办"
+      }
+    ],
+    "evidence": null,
+    "externalSkills": [
+      {
+        "id": "create-skill",
+        "note": "用户接受实质性技能修改、优化触发描述或创建新技能时"
+      }
+    ]
+  },
+  {
+    "id": "reframe",
+    "zh": "借用本领域和相邻领域的专业术语，重新表述需求。",
+    "en": "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them.",
+    "example": "/pstack:reframe 为我描述的多人同时编辑同一段文字的功能找到准确术语，并改写需求。",
+    "kind": "tool",
+    "tags": [
+      "需求澄清",
+      "方案设计"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md",
+      "zh": null
+    },
+    "calls": [],
+    "evidence": null
+  },
+  {
+    "id": "setup-pstack",
+    "zh": "配置 pstack 各角色用的模型和推理预算。检测可用模型，写一条始终生效的 rule，覆盖 skill 默认值。",
+    "en": "Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults.",
+    "example": "/pstack:setup-pstack 将代码修改角色设为继承主会话模型，把默认推理预算设为中等。",
+    "kind": "tool",
+    "tags": [
+      "配置入门"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/setup-pstack/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "create-formal-verification-skill",
+        "note": "项目缺少形式化验证技能，且用户同意生成时"
+      },
+      {
+        "id": "create-verification-skill",
+        "note": "项目缺少验证技能和其他可驱动应用的工具，且用户同意生成时"
+      }
+    ],
+    "evidence": null,
+    "autoTrigger": true
+  },
+  {
+    "id": "sharpen",
+    "zh": "开工前把任务磨利：懂行的人会怎么做、用户真正要什么、规格该细到哪。",
+    "en": "Make a task deeper, not bigger, then rewrite the prompt.",
+    "example": "/pstack:sharpen 改写“提升搜索质量”的任务，让它围绕用户输错一个字时的结果展开。",
+    "kind": "tool",
+    "tags": [
+      "需求澄清"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/sharpen/SKILL.md"
+    },
+    "calls": [],
+    "evidence": null
+  },
+  {
+    "id": "show-me-your-work",
+    "zh": "长时间或无人值守的工作，留一份可审查的决策记录：TSV，一行一条（做了什么、为什么、证据、结果）。默认本地；审查者靠它才信时再 commit。",
+    "en": "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result.",
+    "example": "/pstack:show-me-your-work 为这次订单表迁移记录每项关键决定、依据和验证结果。",
+    "kind": "tool",
+    "tags": [
+      "变更评审",
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/show-me-your-work/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "unslop",
+        "note": "编写决策记录时"
+      },
+      {
+        "id": "poteto-mode",
+        "note": "派发子代理时，按 Subagents 一节选择推理强度和速度"
+      },
+      {
+        "id": "principle-encode-lessons-in-structure",
+        "note": "保存决策依据时优先使用可复跑脚本产生的证据"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "statechart",
+    "zh": "检查 TLA+ 模型或 Lean 4 证明，用 Mermaid 展示状态转换或证明结构。",
+    "en": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4.",
+    "example": "/pstack:statechart 用 TLC 检查订单取消模型，画出状态图并展示重复退款的最短路径。",
+    "kind": "tool",
+    "tags": [
+      "方案设计",
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/statechart/SKILL.md",
+      "zh": null
+    },
+    "calls": [],
+    "evidence": null
+  },
+  {
+    "id": "swarm",
+    "zh": "扇出 N 个并行 worker，收齐后交一份报告。",
+    "en": "Fan out N parallel workers, drain them, and return one report.",
+    "example": "/pstack:swarm 按功能模块并行检查导出入口是否保留筛选条件，合并发现的问题。",
+    "kind": "tool",
+    "tags": [
+      "编码实现",
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/swarm/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "派发子代理时，按 Subagents 一节选择推理强度和速度"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "tdd",
+    "zh": "用失败测试复现问题，再修复并运行回归测试。",
+    "en": "Drive a fix with a failing regression test.",
+    "example": "/pstack:tdd 先写一个会失败的测试复现闰年二月少算一天，再修复日期计算。",
+    "kind": "tool",
+    "tags": [
+      "编码实现",
+      "故障排查",
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/tdd/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md"
+  },
+  {
+    "id": "teach",
+    "zh": "用白话讲清一段工作，让人真懂。跑 `how` 和 `why` skill，把发现合成一份说明。",
+    "en": "Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation.",
+    "example": "/pstack:teach 给刚加入项目的同事讲清离线队列如何重试，以及为什么要保存请求编号。",
+    "kind": "tool",
+    "tags": [
+      "代码理解",
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/teach/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "how",
+        "note": "讲解子系统时与 why 并行追踪运行机制；小改动可只选需要的一项"
+      },
+      {
+        "id": "why",
+        "note": "讲解子系统时与 how 并行追溯原因；小改动可择一，默认缩小历史调查范围"
+      },
+      {
+        "id": "unslop",
+        "note": "撰写解释时"
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": "technical-writing",
+    "zh": "分层技术写作标准：Diátaxis 结构、Google 开发者文风、STE 指令、Global English 句法。",
+    "en": "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax.",
+    "example": "/pstack:technical-writing 把安装说明改成新同事可照做的步骤，写清每一步的预期输出。",
+    "kind": "tool",
+    "tags": [
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/technical-writing/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "unslop",
+        "note": "编辑每份文档时检查措辞"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "typescript-best-practices",
+    "zh": "TypeScript 最佳实践。读或改任何 .ts / .tsx 时用。",
+    "en": "TypeScript best practices.",
+    "example": "/pstack:typescript-best-practices 审查订单解析器的 TypeScript 类型，收窄未知输入并去掉多余断言。",
+    "kind": "tool",
+    "tags": [
+      "编码实现",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/typescript-best-practices/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "principle-type-system-discipline",
+        "note": "开始处理 TypeScript 类型前先应用"
+      },
+      {
+        "id": "principle-boundary-discipline",
+        "note": "解析进入系统的数据时按边界划分校验位置"
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": "unslop",
+    "zh": "去掉文字里的 AI 腔。",
+    "en": "Cut AI tells from any writing.",
+    "example": "/pstack:unslop 删掉这份发布说明里的空话，保留用户能看到的改动和升级步骤。",
+    "kind": "tool",
+    "tags": [
+      "文档交接"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/unslop/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "why",
+    "zh": "从历史证据追溯设计原因或回归起点。",
+    "en": "Investigate design rationale or a regression.",
+    "example": "/pstack:why 查清批量导入为何限定每批五百条，核对引入限制的提交和讨论。",
+    "kind": "tool",
+    "tags": [
+      "代码理解",
+      "故障排查",
+      "复盘改进"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/why/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "poteto-mode",
+        "note": "派发子代理时，按 Subagents 一节选择推理强度和速度"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md"
+  },
+  {
+    "id": "principle-attack-the-premise",
+    "zh": "两个或多个修法共一个前提，又卡在同一道关上时：先写下前提并验证，再写依赖它的修法。",
+    "en": "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.",
+    "example": "/pstack:principle-attack-the-premise 两次增加缓存容量都没降低延迟，先验证慢请求是否经过这个缓存。",
+    "kind": "principle",
+    "tags": [
+      "故障排查"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-attack-the-premise/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "principle-build-the-lever",
+        "note": "把验证前提的观察做成可重复运行的检查"
+      },
+      {
+        "id": "principle-fix-root-causes",
+        "note": "证据支持原前提时，继续追问根因"
+      },
+      {
+        "id": "principle-laziness-protocol",
+        "note": "找到导致问题的条件时，优先消除该条件"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-boundary-discipline",
+    "zh": "接校验、错误处理或框架适配时，守卫放在边界（CLI、配置、网络、外部 API），内部信任类型，业务逻辑放进纯函数。",
+    "en": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
+    "example": "/pstack:principle-boundary-discipline 在订单导入入口校验金额和币种，让内部计算使用已解析的数据。",
+    "kind": "principle",
+    "tags": [
+      "方案设计",
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-boundary-discipline/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-build-the-lever",
+    "zh": "不琐碎的工作都适用，不限批量：编辑、迁移、分析、检查。做能完成或证明它的工具（codemod、脚本、生成器，或子代理遵循的 skill），别手工干。工具本身就是审查者能重跑的产物。",
+    "en": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.",
+    "example": "/pstack:principle-build-the-lever 为四十份配置写一个可重复运行的迁移脚本，自动核对迁移前后的键。",
+    "kind": "principle",
+    "tags": [
+      "编码实现",
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-build-the-lever/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-build-the-lever/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "principle-laziness-protocol",
+        "note": "选择能完成或验证工作的最小脚本"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-encode-lessons-in-structure",
+    "zh": "同一条指令写到第二次，或纠正反复出现时，把规则做成 lint、元数据标记、运行时检查或脚本，别再堆文字。",
+    "en": "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.",
+    "example": "/pstack:principle-encode-lessons-in-structure 把评审中反复提醒的禁止跨层导入写成可执行的检查规则。",
+    "kind": "principle",
+    "tags": [
+      "编码实现",
+      "复盘改进"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-encode-lessons-in-structure/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-exhaust-the-design-space",
+    "zh": "代码库里没先例的新 UI 或架构决定，先做 2-3 个原型并排比较，再拍板。",
+    "en": "Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.",
+    "example": "/pstack:principle-exhaust-the-design-space 为移动端多选筛选器做两种原型，用同一组操作比较选择和撤销体验。",
+    "kind": "principle",
+    "tags": [
+      "方案设计"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-exhaust-the-design-space/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-experience-first",
+    "zh": "产品、UX 或功能范围取舍时，用户爽优先于实现省事；功能少而精，不多而糙。",
+    "en": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
+    "example": "/pstack:principle-experience-first 简化首次导入流程，让用户在选择文件后就能看到前五行预览。",
+    "kind": "principle",
+    "tags": [
+      "需求澄清",
+      "方案设计"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-experience-first/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-experience-first/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-explain-the-number",
+    "zh": "采信、汇报或按自己测到的数字行动前：提速、回退、吞吐、延迟或评测。先找瓶颈，再排除测错对象的可能。",
+    "en": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.",
+    "example": "/pstack:principle-explain-the-number 核实搜索延迟下降三成的原因，分别测量索引查询和结果渲染。",
+    "kind": "principle",
+    "tags": [
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-explain-the-number/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-explain-the-number/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "benchmark-checklist",
+        "note": "核查性能数字时"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-fix-root-causes",
+    "zh": "调试时把每个症状追到第一次出错的地方再修。只有处理的状态本身合法，守卫才算修复。",
+    "en": "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.",
+    "example": "/pstack:principle-fix-root-causes 追踪刷新后购物车数量翻倍的问题，定位第一处重复写入。",
+    "kind": "principle",
+    "tags": [
+      "故障排查"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-fix-root-causes/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-fix-root-causes/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-foundational-thinking",
+    "zh": "写逻辑前先定核心类型和数据结构，排好脚手架与功能的先后，问清并发各方共享什么。数据结构对了，后面的代码才顺。",
+    "en": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
+    "example": "/pstack:principle-foundational-thinking 先定义座位、预订和占用时段的关系，再设计并发选座逻辑。",
+    "kind": "principle",
+    "tags": [
+      "方案设计",
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-foundational-thinking/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-foundational-thinking/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-guard-the-context-window",
+    "zh": "上下文快满（大输出、长文件、重复读、扇出规划）时，大块交给子代理，主线程只留摘要。",
+    "en": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
+    "example": "/pstack:principle-guard-the-context-window 将各模块生成的构建日志分别归纳，只汇总失败原因和对应行号。",
+    "kind": "principle",
+    "tags": [
+      "代码理解"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-guard-the-context-window/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-guard-the-context-window/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-laziness-protocol",
+    "zh": "重构、控制 diff 大小，或想加抽象、分层、把信号一层层下传时：优先删，只留能解决问题的最小改动。",
+    "en": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+    "example": "/pstack:principle-laziness-protocol 检查这次通知重构新增的三层包装，保留满足现有调用的最小改动。",
+    "kind": "principle",
+    "tags": [
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-laziness-protocol/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-laziness-protocol/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-make-operations-idempotent",
+    "zh": "命令、生命周期或处理循环会遇上崩溃、重启和重试时，跑到一半也要收敛到同一终态。",
+    "en": "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs.",
+    "example": "/pstack:principle-make-operations-idempotent 让发票导入任务在中断重试后仍只生成一张对应发票。",
+    "kind": "principle",
+    "tags": [
+      "方案设计",
+      "编码实现",
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-make-operations-idempotent/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-migrate-callers-then-delete-legacy-apis",
+    "zh": "新内部 API 还有旧调用方时，同一波迁走调用方并删掉旧 API，不留兼容层。",
+    "en": "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.",
+    "example": "/pstack:principle-migrate-callers-then-delete-legacy-apis 将分页接口的所有调用方迁到游标版本，确认迁完后删除旧入口。",
+    "kind": "principle",
+    "tags": [
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-minimize-reader-load",
+    "zh": "审查或整理难追踪的代码时，数清问与答隔了几层、读者要记的隐藏状态；拆掉只有一个调用方的包装，缩小可变范围。",
+    "en": "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.",
+    "example": "/pstack:principle-minimize-reader-load 简化运费计算的调用链，让评审者能直接找到免邮条件。",
+    "kind": "principle",
+    "tags": [
+      "编码实现",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-minimize-reader-load/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-model-the-domain",
+    "zh": "用领域类型或状态结构表达业务约束。",
+    "en": "Represent domain constraints in the data model.",
+    "example": "/pstack:principle-model-the-domain 用订单状态表达待支付、已支付和已取消，消除互相矛盾的布尔标记。",
+    "kind": "principle",
+    "tags": [
+      "方案设计",
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-model-the-domain/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-model-the-domain/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-never-block-on-the-human",
+    "zh": "对已授权、可逆的选择自行推进。",
+    "en": "Proceed autonomously on reversible decisions.",
+    "example": "/pstack:principle-never-block-on-the-human 自行选择临时导出文件的可读命名并继续验证下载，最后说明选择。",
+    "kind": "principle",
+    "tags": [
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-never-block-on-the-human/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-outcome-oriented-execution",
+    "zh": "阶段边界清楚的重写或迁移：直接收敛到目标架构，别用一次性兼容代码硬撑平滑中间态。",
+    "en": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
+    "example": "/pstack:principle-outcome-oriented-execution 按目标目录结构完成报表模块迁移，为每个阶段写清完成条件。",
+    "kind": "principle",
+    "tags": [
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-outcome-oriented-execution/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-prove-it-works",
+    "zh": "做完后、宣布完成前，对照真实产物（跑功能、读实际值、看 diff），别拿替代物、自报或 'it compiles.' 充数。",
+    "en": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'",
+    "example": "/pstack:principle-prove-it-works 实际下载筛选后的 CSV，打开文件核对表头、行数和中文内容。",
+    "kind": "principle",
+    "tags": [
+      "测试验证",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-prove-it-works/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "show-me-your-work",
+        "note": "大型或复杂工作需要可审计的证据记录时"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-redesign-from-first-principles",
+    "zh": "新需求要接进现有设计时适用：按它从第一天就该在的样子重设计。",
+    "en": "Apply when integrating a new requirement into an existing design.",
+    "example": "/pstack:principle-redesign-from-first-principles 把多币种当作账本原有需求，重新设计金额表示和汇总接口。",
+    "kind": "principle",
+    "tags": [
+      "方案设计"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-redesign-from-first-principles/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-separate-before-serializing-shared-state",
+    "zh": "并发方可能写同一文件、分支、键或状态时，先去掉共享；只有单一共享写入者真是不变量，才从结构上串行化。",
+    "en": "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.",
+    "example": "/pstack:principle-separate-before-serializing-shared-state 让各测试进程写入独立临时目录，消除并行运行时的文件冲突。",
+    "kind": "principle",
+    "tags": [
+      "方案设计",
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-separate-before-serializing-shared-state/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-sequence-verifiable-units",
+    "zh": "多步工作（sweep、迁移、一批同类编辑）以及 commit、PR 堆叠时：拆成各自可验证的小单元，检查完再下一步，按序交付，让审查者能顺着核对。",
+    "en": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.",
+    "example": "/pstack:principle-sequence-verifiable-units 把搜索索引迁移拆成可分别验证的步骤，为每步指定校验查询。",
+    "kind": "principle",
+    "tags": [
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-sequence-verifiable-units/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-subtract-before-you-add",
+    "zh": "新增、重构或重写前，先删死代码、多余校验器和桩引用，再在更干净的基础上做。",
+    "en": "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base.",
+    "example": "/pstack:principle-subtract-before-you-add 新增邮箱校验前，先清理注册流程里已经失效的重复校验器。",
+    "kind": "principle",
+    "tags": [
+      "编码实现"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-subtract-before-you-add/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-test-behavior-not-implementation",
+    "zh": "写、改或保留测试时：断言使用者能观察到的行为——行为坏了测试就红，只改内部仍绿。",
+    "en": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change.",
+    "example": "/pstack:principle-test-behavior-not-implementation 将断言内部函数调用次数的测试改为验证用户只能收到一封确认邮件。",
+    "kind": "principle",
+    "tags": [
+      "测试验证"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-test-behavior-not-implementation/SKILL.md"
+    },
+    "calls": [],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  },
+  {
+    "id": "principle-type-system-discipline",
+    "zh": "设计类型、审函数签名或写静态类型代码时：让非法状态无法表示，给语义原语打品牌，在边界解析外部数据，别骗编译器，穷尽变体，从权威 schema 派生。",
+    "en": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.",
+    "example": "/pstack:principle-type-system-discipline 给用户编号和订单编号定义不同类型，让传错参数在编译时失败。",
+    "kind": "principle",
+    "tags": [
+      "方案设计",
+      "编码实现",
+      "变更评审"
+    ],
+    "sources": {
+      "en": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-type-system-discipline/SKILL.md",
+      "zh": "https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/principle-type-system-discipline/SKILL.md"
+    },
+    "calls": [
+      {
+        "id": "principle-boundary-discipline",
+        "note": "决定外部数据的校验位置时"
+      }
+    ],
+    "evidence": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+  }
+]

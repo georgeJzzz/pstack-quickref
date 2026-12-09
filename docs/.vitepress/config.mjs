@@ -13,6 +13,6 @@ export default defineConfig({
   title: 'pstack 文档',
   description: 'pstack 中英命令速查表',
   base: `${(process.env.PAGES_BASE_PATH || '').replace(/\/$/, '')}/`,
-  vite: { publicDir: '.vitepress/public' },
+  vite: { publicDir: '.vitepress/public', resolve: { preserveSymlinks: process.platform === 'win32' } },
   themeConfig: { externalLinkIcon: false }
 })
