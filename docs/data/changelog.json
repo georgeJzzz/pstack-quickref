@@ -1,5 +1,24 @@
 [
   {
+    "id": "host-and-version",
+    "date": "2026-12-14",
+    "type": "site",
+    "title": "按环境复制命令，按版本查阅原文",
+    "summary": "支持 Claude Code 和 Cursor 两种命令写法，可粘贴整条示例搜索。来源链接固定到已核对的版本，修复流程筛选后返回时的定位问题，并提高来源链接的对比度。当前目录保留 pstack 的 22 条流程，移除独立插件 orchestrate。",
+    "links": [
+      { "label": "pstack 对外部工具的说明", "href": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-help/SKILL.md#L116-L120" }
+    ]
+  },
+  {
+    "id": "review-skill-calls",
+    "date": "2026-12-14",
+    "type": "fix",
+    "title": "核对技能调用和 Playbook 步骤",
+    "summary": "按 pstack 0.15.51 修正命令说明和流程依赖。调用列表附原文依据，参考规则和后续建议单独列出。",
+    "commands": ["architect", "reflect", "tdd", "recall"],
+    "playbooks": ["investigation", "multi-phase-plan"]
+  },
+  {
     "id": "pstack-zh-sources",
     "date": "2026-12-14",
     "type": "site",

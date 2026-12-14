@@ -75,7 +75,7 @@ const { follow } = useHashReveal({
       <p class="summary">{{ entry.summary }}</p>
       <p v-if="entry.commands?.length || entry.playbooks?.length" class="related">
         <template v-if="entry.commands?.length">相关命令
-          <a v-for="id in entry.commands" :key="id" :href="withBase(`/#${id}`)">/pstack:{{ id }}</a>
+          <a v-for="id in entry.commands" :key="id" :href="withBase(`/#${id}`)">{{ id }}</a>
         </template>
         <template v-if="entry.playbooks?.length">相关流程
           <a v-for="id in entry.playbooks" :key="id" :href="withBase(`/playbooks.html#${id}`)">{{ id }}</a>

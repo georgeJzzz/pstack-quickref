@@ -2,7 +2,12 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { commands, playbooks as records } from '../../../data/index.js'
+import { sourceUrl } from '../../../data/relations.mjs'
+import { formatCommand } from '../../../data/command-format.mjs'
+import { useHashReveal } from '../composables/useHashReveal.js'
+import HostGuide from './HostGuide.vue'
 
+const host = ref('claude')
 const query = ref('')
 const group = ref('')
 const search = ref(null)
@@ -14,9 +19,17 @@ const matches = computed(() => {
     [row.id, row.group, row.title, row.when, row.output].some(value => value.toLowerCase().includes(key)))
 })
 const sections = computed(() => groups.map(name => ({ name, rows: matches.value.filter(row => row.group === name) })).filter(section => section.rows.length))
-function reset() {
+const { follow } = useHashReveal({
+  ids: new Set(records.map(row => row.id)),
+  isVisible: id => matches.value.some(row => row.id === id),
+  reset: clearFilters
+})
+function clearFilters() {
   query.value = ''
   group.value = ''
+}
+function reset() {
+  clearFilters()
   search.value?.focus()
 }
 </script>
@@ -25,25 +38,27 @@ function reset() {
   <div class="directory vp-raw"><main class="sheet">
     <header class="intro">
       <h1>Playbook 流程目录</h1>
-      <p>在 <code>/pstack:poteto-mode</code> 后描述目标。根据任务场景选择流程，对照每条流程的交付结果。</p>
+      <p>在 <code>{{ formatCommand('/pstack:poteto-mode', host) }}</code> 后描述目标。技能列表只列当前流程步骤直接使用的技能，含按条件执行的步骤。全局规则和继承流程请查阅原文。</p>
+      <HostGuide v-model="host" />
     </header>
     <form @submit.prevent><label>搜索流程<input ref="search" v-model="query" type="search" placeholder="流程名称、任务描述或英文标识"></label><label>任务分组<select v-model="group"><option value="">全部分组</option><option v-for="name in groups" :key="name">{{ name }}</option></select></label></form>
     <div class="bar"><small role="status">显示 {{ matches.length }} / {{ records.length }} 条流程</small><button v-if="query || group" type="button" @click="reset">清除筛选</button></div>
     <p v-if="!matches.length">没有匹配的流程。请更换关键词或分组。</p>
     <section v-for="section in sections" :key="section.name"><h2>{{ section.name }}</h2><div class="grid">
-      <article v-for="row in section.rows" :id="row.id" :key="row.id">
+      <article v-for="row in section.rows" :id="row.id" :key="row.id" tabindex="-1">
         <div class="top">
-          <h3><a :href="`#${row.id}`">{{ row.id }}</a></h3>
-          <span v-if="row.id === 'orchestrate'" class="languages">暂无原文</span>
-          <nav v-else class="languages" :aria-label="`${row.id} 原文`">
-            <a :href="`https://github.com/georgeJzzz/pstack-zh/blob/main/pstack/skills/poteto-mode/playbooks/${row.id}.md`" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 中文原文（新标签页）`">zh-cn</a>
-            <a :href="`https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/${row.id}.md`" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 英文原文（新标签页）`">en</a>
+          <h3><a :href="`#${row.id}`" @click="follow($event, row.id)">{{ row.id }}</a></h3>
+          <nav class="languages" :aria-label="`${row.id} 原文`">
+            <a :href="sourceUrl('zh', row.id, true)" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 中文原文（新标签页）`">zh-cn</a>
+            <a :href="sourceUrl('en', row.id, true)" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 英文原文（新标签页）`">en</a>
           </nav>
         </div>
         <span class="subtitle">{{ row.title }}</span><p>{{ row.when }}</p><p class="result"><span>交付结果</span>{{ row.output }}</p>
+        <p v-if="row.hostNote" class="external">{{ row.hostNote }}</p>
         <details v-if="row.skills.length" class="skills"><summary>使用的其他 skill <span class="total">{{ row.skills.length }} 项</span><span class="peek"> · {{ row.skills.slice(0, 3).join(' · ') }}{{ row.skills.length > 3 ? ' …' : '' }}</span></summary>
           <div class="links"><template v-for="skill in row.skills" :key="skill"><a v-if="commandIds.has(skill)" :href="withBase(`/#${skill}`)" target="_blank" rel="noopener noreferrer">{{ skill }}</a><span v-else class="external">{{ skill }}（表外）</span></template></div>
-        </details><div v-else class="none">正文未点名其他 skill</div>
+          <p v-if="row.skillNote" class="legend">{{ row.skillNote }}</p>
+        </details><div v-else class="none">未列出直接使用的技能</div>
       </article>
     </div></section>
   </main></div>

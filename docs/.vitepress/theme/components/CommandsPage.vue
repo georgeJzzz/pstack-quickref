@@ -1,16 +1,21 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { computed, ref } from 'vue'
-import { commands } from '../../../data/index.js'
+import { computed, ref, watch } from 'vue'
+import { commands, playbooks } from '../../../data/index.js'
+import { sourceUrl, stepSource, workflowSources } from '../../../data/relations.mjs'
+import { formatCommand, searchCommands } from '../../../data/command-format.mjs'
+import HostGuide from './HostGuide.vue'
 import { useHashReveal } from '../composables/useHashReveal.js'
 
+const host = ref('claude')
+const nameOf = id => formatCommand(`/pstack:${id}`, host.value)
 const query = ref('')
 const kind = ref('')
 const invocation = ref('')
 const selectedTags = ref([])
 const tags = [...new Set(commands.flatMap(command => command.tags))]
 const ids = new Set(commands.map(command => command.id))
-const workflowTargets = new Set(commands.flatMap(command => command.calls.map(call => call.id)))
+const workflowTargets = workflowSources(commands, playbooks)
 const invocationLabels = { auto: '自动', workflow: '流程调用', manual: '仅手动' }
 function modes(command) {
   const result = []
@@ -20,18 +25,11 @@ function modes(command) {
 }
 
 const kinds = { tool: '工作流与工具', principle: '原则命令' }
-const matches = computed(() => {
-  const text = query.value.trim().toLowerCase()
-  const filtered = commands.filter(command =>
-    (!kind.value || command.kind === kind.value) &&
-    (!invocation.value || modes(command).includes(invocation.value)) &&
-    selectedTags.value.every(tag => command.tags.includes(tag)) &&
-    [`/pstack:${command.id}`, command.zh, command.en, ...command.tags]
-      .some(value => value.toLowerCase().includes(text))
-  )
-  const name = text.replace(/^\/pstack:/, '')
-  return name ? filtered.sort((a, b) => Number(b.id === name) - Number(a.id === name)) : filtered
-})
+const matches = computed(() => searchCommands(commands, query.value).filter(command =>
+  (!kind.value || command.kind === kind.value) &&
+  (!invocation.value || modes(command).includes(invocation.value)) &&
+  selectedTags.value.every(tag => command.tags.includes(tag))
+))
 
 function reset() {
   query.value = ''
@@ -47,9 +45,10 @@ const { follow } = useHashReveal({
 })
 
 const feedback = ref({ id: '', text: '' })
+watch(host, () => { feedback.value = { id: '', text: '' } })
 async function copyExample(command) {
   try {
-    await navigator.clipboard.writeText(command.example)
+    await navigator.clipboard.writeText(formatCommand(command.example, host.value))
     feedback.value = { id: command.id, text: '已复制' }
   } catch {
     feedback.value = { id: command.id, text: '请选中示例并复制' }
@@ -61,13 +60,14 @@ async function copyExample(command) {
   <main class="sheet vp-raw">
     <header class="intro">
       <h1>pstack 命令速查</h1>
-      <p>对照中英文用途，复制完整示例，查看每个 skill 执行时会用到哪些其他 skill。</p>
+      <p>Claude Code 使用 <code>/pstack:teach</code>，Cursor 使用 <code>/teach</code>。选择环境可切换命令和复制示例。</p>
+      <HostGuide v-model="host" />
     </header>
 
     <section class="filters" aria-label="查找命令">
       <div class="controls">
         <label>搜索命令或用途
-          <input v-model="query" type="search" placeholder="输入命令、中文或 English" />
+          <input v-model="query" type="search" placeholder="中英文用途、命令或完整示例" />
         </label>
         <label>命令类型
           <select v-model="kind"><option value="">全部类型</option><option v-for="(label, key) in kinds" :key="key" :value="key">{{ label }}</option></select>
@@ -76,7 +76,7 @@ async function copyExample(command) {
           <select v-model="invocation"><option value="">全部调用方式</option><option v-for="(label, key) in invocationLabels" :key="key" :value="key">{{ label }}</option></select>
         </label>
       </div>
-      <p class="legend">所有命令都可手动输入。「自动」表示描述相应任务即可触发；「流程调用」表示其他 skill 的步骤会用到它。未收录这两种入口的标为「仅手动」。</p>
+      <p class="legend">所有命令都可手动输入。「自动」表示可通过描述任务触发。「流程调用」表示某个技能或 Playbook 的步骤会直接或按条件使用它，点击可查看一处依据。只供参考或后续选用的关系不计入调用。</p>
       <details class="tag-filter">
         <summary>开发流程标签<span v-if="selectedTags.length"> · 已选 {{ selectedTags.length }}</span></summary>
         <fieldset>
@@ -96,29 +96,36 @@ async function copyExample(command) {
     <article v-for="command in matches" :key="command.id" class="entry" :aria-labelledby="command.id">
       <div class="entry-title">
         <span class="kind" :class="command.kind">{{ kinds[command.kind] }}</span>
-        <h2 :id="command.id" tabindex="-1"><a :href="`#${command.id}`" @click="follow($event, command.id)">/pstack:{{ command.id }}</a></h2>
+        <h2 :id="command.id" tabindex="-1"><a :href="`#${command.id}`" @click="follow($event, command.id)">{{ nameOf(command.id) }}</a></h2>
         <template v-for="mode in modes(command)" :key="mode">
-          <a v-if="mode === 'workflow' && command.evidence" class="mode" :class="mode" :href="command.evidence" title="流程调用出处：上游流程在此步骤使用它">{{ invocationLabels[mode] }}</a>
-          <span v-else class="mode" :class="mode" :title="mode === 'auto' ? '描述相应任务即可触发' : '未出现在其他流程中，手动输入使用'">{{ invocationLabels[mode] }}</span>
+          <a v-if="mode === 'workflow'" class="mode" :class="mode" :href="workflowTargets.get(command.id)" title="查看上游调用依据">{{ invocationLabels[mode] }}</a>
+          <span v-else class="mode" :class="mode" :title="mode === 'auto' ? '描述相应任务即可触发' : '本表未收录自动触发或流程调用，手动输入使用'">{{ invocationLabels[mode] }}</span>
         </template>
       </div>
       <a v-if="command.id === 'poteto-mode'" :href="withBase('/playbooks.html')">查看 Playbook 流程目录</a>
-      <p class="zh">{{ command.zh }}<a class="src" :href="command.sources.zh" title="中文来源">中文源</a></p>
-      <p lang="en" class="en">{{ command.en }}<a class="src" :href="command.sources.en" title="English source">英文源</a></p>
+      <p class="zh">{{ command.zh }}<a class="src" :href="sourceUrl('zh', command.id)" title="中文来源">中文源</a></p>
+      <p lang="en" class="en">{{ command.en }}<a class="src" :href="sourceUrl('en', command.id)" title="English source">英文源</a></p>
+      <p v-if="command.hostNote" class="legend">{{ command.hostNote }}</p>
       <div class="topics"><span v-for="tag in command.tags" :key="tag" class="tag">{{ tag }}</span></div>
       <div class="example">
-        <code>{{ command.example }}</code>
+        <code>{{ formatCommand(command.example, host) }}</code>
         <button type="button" :aria-label="`复制 ${command.id} 完整示例`" @click="copyExample(command)">复制示例</button>
         <span v-if="feedback.id === command.id" role="status">{{ feedback.text }}</span>
       </div>
       <details v-if="command.calls.length || command.externalSkills?.length" class="references">
         <summary>使用的其他 skill <span>{{ command.calls.length + (command.externalSkills?.length || 0) }} 项</span><span v-if="command.calls.length" class="peek"> · {{ command.calls.slice(0, 3).map(call => call.id).join(' · ') }}{{ command.calls.length > 3 ? ' …' : '' }}</span></summary>
         <ul class="relations">
-          <li v-for="link in command.calls" :key="link.id"><a :href="`#${link.id}`" @click="follow($event, link.id)">/pstack:{{ link.id }}</a><span>{{ link.note }}</span></li>
-          <li v-for="link in command.externalSkills" :key="link.id"><strong>{{ link.id }}（表外技能）</strong><span>{{ link.note }}</span></li>
+          <li v-for="link in command.calls" :key="link.id"><a :href="`#${link.id}`" @click="follow($event, link.id)">{{ nameOf(link.id) }}</a> · <a :href="stepSource(command.id, link.line)">依据</a><span>{{ link.note }}</span></li>
+          <li v-for="link in command.externalSkills" :key="link.id"><strong>{{ link.id }}（表外技能）</strong> · <a :href="stepSource(command.id, link.line)">依据</a><span>{{ link.note }}</span></li>
         </ul>
       </details>
       <p v-else class="legend">未列出直接使用的其他 skill。</p>
+      <details v-if="command.related?.length" class="references">
+        <summary>参考与后续建议 <span>{{ command.related.length }} 项</span></summary>
+        <ul class="relations">
+          <li v-for="link in command.related" :key="link.id"><a :href="`#${link.id}`" @click="follow($event, link.id)">{{ nameOf(link.id) }}</a> · <a :href="stepSource(command.id, link.line)">依据</a><span>{{ link.note }}</span></li>
+        </ul>
+      </details>
     </article>
   </main>
 </template>
@@ -153,7 +160,7 @@ h2 { min-width: 0; font: 650 clamp(17px, 2.4vw, 22px)/1.4 var(--vp-font-family-m
 h2:target { border-radius: 3px; background: var(--vp-c-brand-soft); }
 .mode { padding: 1px 9px; border-radius: 5px; font-size: 12px; font-weight: 600; }
 a.mode { text-decoration: none; }
-.src { margin-left: 7px; font-size: 12px; color: var(--vp-c-text-3); text-decoration: none; white-space: nowrap; border-bottom: 1px dotted var(--vp-c-divider); }
+.src { margin-left: 7px; font-size: 12px; color: var(--vp-c-text-2); text-decoration: none; white-space: nowrap; border-bottom: 1px dotted var(--vp-c-divider); }
 .src:hover { color: var(--vp-c-brand-1); border-bottom-color: currentColor; }
 .mode.auto { color: var(--vp-c-green-1); background: var(--vp-c-green-soft); }
 .mode.workflow { color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }

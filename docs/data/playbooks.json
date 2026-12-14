@@ -8,12 +8,12 @@
     "skills": [
       "architect",
       "arena",
-      "how",
       "interrogate",
       "principle-model-the-domain",
       "principle-separate-before-serializing-shared-state",
       "principle-sequence-verifiable-units"
-    ]
+    ],
+    "skillNote": "有多种可行实现时用 arena，设计有争议时用 interrogate。"
   },
   {
     "group": "实现与交付",
@@ -23,23 +23,22 @@
     "output": "有运行证据的修复",
     "skills": [
       "architect",
-      "how",
       "interrogate",
       "tdd",
       "why",
       "principle-sequence-verifiable-units"
-    ]
+    ],
+    "skillNote": "用 why 追溯回归。确认原因后再考虑评审，修复跨函数边界时先用 architect。仅在有低成本的本地测试路径时用 tdd。",
+    "hostNote": "长时间排查可能用到 Cursor 内置的 /loop。"
   },
   {
     "group": "实现与交付",
     "id": "refactoring",
     "title": "重构",
-    "when": "调整代码结构并保持行为一致",
+    "when": "在保持行为不变的前提下局部调整结构。大规模或跨模块重构转用 figure-it-out",
     "output": "经过行为验证的结构改动",
     "skills": [
       "architect",
-      "figure-it-out",
-      "how",
       "principle-foundational-thinking",
       "principle-laziness-protocol",
       "principle-migrate-callers-then-delete-legacy-apis",
@@ -49,7 +48,8 @@
       "principle-redesign-from-first-principles",
       "principle-sequence-verifiable-units",
       "principle-subtract-before-you-add"
-    ]
+    ],
+    "skillNote": "目标结构跨越函数边界时，先用 architect 设计。"
   },
   {
     "group": "实现与交付",
@@ -60,9 +60,9 @@
     "skills": [
       "architect",
       "benchmark-checklist",
-      "how",
       "principle-sequence-verifiable-units"
-    ]
+    ],
+    "skillNote": "每次测量都用 benchmark-checklist 核查。修复跨函数边界时先用 architect。"
   },
   {
     "group": "实现与交付",
@@ -72,7 +72,6 @@
     "output": "逐轮测量与保留的改进",
     "skills": [
       "benchmark-checklist",
-      "how",
       "show-me-your-work",
       "principle-build-the-lever",
       "principle-guard-the-context-window",
@@ -100,19 +99,20 @@
     "output": "截图差异验证结果",
     "skills": [
       "principle-separate-before-serializing-shared-state"
-    ]
+    ],
+    "hostNote": "原流程用 Cursor 的 /loop 反复对比截图。"
   },
   {
     "group": "诊断与取证",
     "id": "investigation",
     "title": "只读调查",
     "when": "想弄清系统如何工作或比较方案",
-    "output": "带出处的解释或建议",
+    "output": "注明依据的解释或方案建议，不改代码",
     "skills": [
-      "how",
       "unslop",
       "why"
-    ]
+    ],
+    "skillNote": "只有涉及设计动机时才调用 why。撰写答复时用 unslop。"
   },
   {
     "group": "诊断与取证",
@@ -143,7 +143,8 @@
     "skills": [
       "principle-encode-lessons-in-structure",
       "create-skill"
-    ]
+    ],
+    "hostNote": "依赖 Cursor 内置的 /create-skill。"
   },
   {
     "group": "技能与评测",
@@ -153,7 +154,8 @@
     "output": "对照实验结果",
     "skills": [
       "arena"
-    ]
+    ],
+    "skillNote": "并行生成候选和盲评时复用 arena 的相应步骤。"
   },
   {
     "group": "PR 流程",
@@ -162,10 +164,6 @@
     "when": "改动已准备提交评审",
     "output": "可供评审的 PR",
     "skills": [
-      "interrogate",
-      "no-comments",
-      "technical-writing",
-      "unslop",
       "deslop"
     ]
   },
@@ -175,7 +173,8 @@
     "title": "跟进 PR",
     "when": "需要处理 CI、冲突或评审讨论",
     "output": "可合并状态或待决事项",
-    "skills": []
+    "skills": [],
+    "hostNote": "Claude Code 可处理已有 Bugbot 评论。PR 没有 Bugbot 检查或评论时，跳过启动、等待或配置步骤。"
   },
   {
     "group": "PR 流程",
@@ -186,41 +185,30 @@
     "skills": [
       "control-ui",
       "control-cli"
-    ]
+    ],
+    "skillNote": "根据实际操作界面选择验证工具，每个 PR 都需独立验证。",
+    "hostNote": "独立验证使用 Cursor 云代理。Claude Code 可用工作树隔离，仍需另行验证依赖云端环境的步骤。"
   },
   {
     "group": "自动化与长任务",
     "id": "autonomous-run",
     "title": "自主运行",
-    "when": "单个长任务有明确退出条件",
+    "when": "长任务有明确、可检查的退出条件",
     "output": "达成条件的结果与证据",
     "skills": [
       "show-me-your-work",
-      "principle-sequence-verifiable-units"
-    ]
-  },
-  {
-    "group": "自动化与长任务",
-    "id": "orchestrate",
-    "title": "编排长期项目",
-    "when": "多天项目需要协调多个负责人",
-    "output": "分阶段推进的项目与决策记录",
-    "skills": [
-      "arena",
-      "show-me-your-work",
-      "swarm",
-      "principle-encode-lessons-in-structure",
-      "principle-separate-before-serializing-shared-state",
-      "control-ui",
-      "control-cli"
-    ]
+      "principle-sequence-verifiable-units",
+      "poteto-mode"
+    ],
+    "skillNote": "执行中发现影响目标的其他问题时，用 poteto-mode 单独处理。",
+    "hostNote": "原流程用 Cursor 的 /loop 定时唤醒任务。"
   },
   {
     "group": "自动化与长任务",
     "id": "autopilot-full",
     "title": "自动推进至合并",
     "when": "多个独立 PR 需要分别验证和合并",
-    "output": "独立验证并合并的 PR",
+    "output": "独立验证每个 PR，只合并授权范围内通过验证的改动",
     "skills": [
       "ketchup",
       "no-comments",
@@ -229,17 +217,18 @@
       "control-ui",
       "control-cli",
       "deslop"
-    ]
+    ],
+    "skillNote": "根据实际界面选择验证工具。有重要进展或最终交接时用 ketchup。",
+    "hostNote": "原流程为每个 PR 分配 Cursor 云代理。Claude Code 用工作树隔离，跳过必须在云代理上执行的步骤。"
   },
   {
     "group": "自动化与长任务",
     "id": "autopilot-stack",
     "title": "自动构建 PR 栈",
-    "when": "希望将关联改动交给操作者合入",
-    "output": "已验证、按依赖排列的 PR 栈",
-    "skills": [
-      "ketchup"
-    ]
+    "when": "沿用 autopilot-full 构建和验证 PR，交给操作者合并",
+    "output": "逐个列出验证结论，只堆叠有依赖的 PR，停在合并前",
+    "skills": [],
+    "hostNote": "继承 autopilot-full 的云代理要求。Claude Code 用工作树隔离，需另行核实云端步骤。"
   },
   {
     "group": "会话与计划",
@@ -257,33 +246,17 @@
     "id": "pause-safely",
     "title": "安全暂停",
     "when": "明确要求暂停进行中的工作",
-    "output": "可接续的检查点",
-    "skills": [
-      "show-me-your-work"
-    ]
+    "output": "可恢复的检查点和接续说明。已有决策记录时附上其位置",
+    "skills": []
   },
   {
     "group": "会话与计划",
     "id": "multi-phase-plan",
     "title": "制定多阶段计划",
-    "when": "改动跨阶段或多个 PR",
-    "output": "包含验收依据的实施计划",
+    "when": "跨阶段或包含多个 PR 的改动需要先制定计划",
+    "output": "列出依赖、验收证据和评审节点的计划。交付后等待明确执行指令",
     "skills": [
-      "interrogate",
-      "no-comments",
-      "show-me-your-work",
-      "swarm",
-      "technical-writing",
-      "unslop",
-      "why",
-      "principle-encode-lessons-in-structure",
-      "principle-guard-the-context-window",
-      "principle-never-block-on-the-human",
-      "principle-prove-it-works",
-      "principle-sequence-verifiable-units",
-      "control-ui",
-      "control-cli",
-      "deslop"
+      "principle-sequence-verifiable-units"
     ]
   },
   {
