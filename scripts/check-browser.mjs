@@ -36,6 +36,16 @@ try {
     const layout = async () => {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url())
     }
+    async function checkPrincipleLinks(host) {
+      const links = page.locator('a.link[href*="principles.html#"]')
+      const entries = await links.evaluateAll(nodes => nodes.map(node => [node.hash.slice(1), node.textContent.trim()]))
+      assert.ok(entries.length, '缺少工程原则链接')
+      for (const [id, label] of entries) {
+        assert.ok(principles[id], id)
+        assert.equal(label, formatCommand('/pstack:' + id, host))
+      }
+      await layout()
+    }
     const capture = async name => {
       await layout()
       await page.evaluate(() => document.fonts.ready)
@@ -92,6 +102,17 @@ try {
     for (let i = 0; i < 4; i++) {
       await page.locator('.stages button').nth(i).click()
       assert.equal(await page.locator('.flow').count(), i + 1)
+      if (i === 1 || i === 3) {
+        await checkPrincipleLinks('cursor')
+        await button('Claude Code').click()
+        await checkPrincipleLinks('claude')
+        if (i === 1) {
+          assert.deepEqual(await page.locator('.notes a.link').allTextContents(), [
+            '/pstack:why', '/pstack:principle-fix-root-causes', '/pstack:principle-guard-the-context-window'
+          ])
+        }
+        await button('Cursor').click()
+      }
       if (i === 2) await capture('guide')
     }
     await copy(button('复制完整指令'), await page.locator('.prompt code').innerText())
@@ -104,7 +125,9 @@ try {
     await button('滚动漂移').click()
     await page.evaluate(() => window.scrollTo(0,0))
     await capture('scenarios')
+    await checkPrincipleLinks('cursor')
     await button('Claude Code').click()
+    await checkPrincipleLinks('claude')
     const text = await page.locator('article .prompt code').innerText()
     assert.match(text, /^\/pstack:poteto-mode /)
     await copy(button('复制提示词'), text)

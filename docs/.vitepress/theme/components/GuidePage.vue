@@ -73,7 +73,9 @@ const prompt = computed(() => formatCommand('/pstack:poteto-mode ' + scenarios['
           <span class="eyebrow">{{ current.label }} · 0{{ index + 1 }} / 04</span>
           <h2>{{ current.heading }}</h2><p>{{ current.body }}</p>
           <p class="section-title">本例中你可以做什么</p><p>{{ current.example }}</p>
-          <div class="row"><a v-for="id in current.links" :key="id" class="link" :href="withBase(skillLink(id))">{{ id.startsWith('principle-') ? titleOf(id) : formatCommand('/pstack:' + id, host) }}</a></div>
+          <div class="row">
+            <a v-for="id in current.links" :key="id" class="link" :href="withBase(skillLink(id))" :title="titleOf(id)">{{ formatCommand('/pstack:' + id, host) }}</a>
+          </div>
           <div class="row apart">
             <div class="sources"><a :href="sourceUrl('en', 'poteto-mode') + '#' + current.anchor">主流程原文 ↗</a><a :href="sourceUrl('zh', 'bug-fix', true)">缺陷流程中译 ↗</a></div>
             <button class="pill" @click="select(ids[(index + 1) % ids.length])">{{ index === 3 ? '从头查看' : '下一阶段 →' }}</button>

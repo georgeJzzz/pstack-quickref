@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { playbooks } from '../../../data/index.js'
-import { bookById, commandById, skillLink, titleOf, isPrinciple } from '../../../data/guide.mjs'
+import { bookById, commandById, skillLink, titleOf } from '../../../data/guide.mjs'
 import scenarios from '../../../data/scenarios.json'
 import principles from '../../../data/principles.json'
 import { rankPlaybooks } from '../../../data/match.mjs'
@@ -96,7 +96,7 @@ function choose(id) {
           <h3 class="section-title">流程使用的技能与原则 · 含条件步骤</h3>
           <div class="row">
             <template v-for="id in book.skills" :key="id">
-              <a v-if="commandById[id]" class="link" :href="withBase(skillLink(id))">{{ isPrinciple(id) ? titleOf(id) : formatCommand('/pstack:' + id, host) }}</a>
+              <a v-if="commandById[id]" class="link" :href="withBase(skillLink(id))" :title="titleOf(id)">{{ formatCommand('/pstack:' + id, host) }}</a>
               <span v-else class="muted">{{ id }}（表外）</span>
             </template>
           </div>
@@ -105,7 +105,7 @@ function choose(id) {
         <h3 class="section-title">选用建议 · 可对照的流程与原则</h3>
         <div class="row">
           <button v-for="id in scene.related" :key="id" class="link" @click="select(id)">{{ bookById[id].title }} →</button>
-          <a v-for="id in suggestions" :key="id" class="link" :href="withBase(skillLink(id))">{{ titleOf(id) }}</a>
+          <a v-for="id in suggestions" :key="id" class="link" :href="withBase(skillLink(id))" :title="titleOf(id)">{{ formatCommand('/pstack:' + id, host) }}</a>
         </div>
       </section>
     </article>
