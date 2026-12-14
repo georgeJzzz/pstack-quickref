@@ -2,7 +2,7 @@ import { reactive, onMounted, onUnmounted, onBeforeUnmount, nextTick } from 'vue
 
 // Store per-view filters only in this tab's memory. Task text stays out of URLs.
 const snapshots = new Map()
-export function useSelection(page, initial, ids, onSelect) {
+export function useSelection(page, initial, ids, onSelect, { keepFiltersOnHashChange = false } = {}) {
   const state = reactive({ ...initial, id: '' })
   let hash = ''
   let path
@@ -10,16 +10,18 @@ export function useSelection(page, initial, ids, onSelect) {
   function save() {
     snapshots.set(key(), { ...state })
   }
-  function restore() {
+  function restore(keepFilters = false) {
     hash = location.hash.slice(1)
     const id = ids.includes(hash) ? hash : ''
-    Object.assign(state, snapshots.get(key()) || initial, { id })
+    if (!keepFilters || !id) Object.assign(state, snapshots.get(key()) || initial)
+    state.id = id
     if (id) onSelect?.(id)
   }
-  function pop() {
+  function pop(event) {
     if (location.pathname !== path || location.hash.slice(1) === hash) return
     save()
-    restore()
+    // VitePress emits hashchange for in-page links. Back and forward fire popstate first.
+    restore(keepFiltersOnHashChange && event.type === 'hashchange')
   }
   function select(id) {
     if (hash !== id) {
