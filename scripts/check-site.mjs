@@ -8,6 +8,8 @@ const base = new URL(`${(process.argv[2] || '/').replace(/\/$/, '')}/`, 'http://
 const links = [...home.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => new URL(match[1], base))
 const commands = JSON.parse(await readFile(new URL('data/commands.json', docs), 'utf8'))
 const playbooks = JSON.parse(await readFile(new URL('data/playbooks.json', docs), 'utf8'))
+const playbooksHtml = await readFile(new URL('playbooks.html', dist), 'utf8')
+const zhSkills = 'https://github.com/georgeJzzz/pstack-zh/blob/main/pstack/skills'
 
 assert.deepEqual(commands.filter(command => command.autoTrigger).map(command => command.id), ['setup-pstack'], '当前版本只有 setup-pstack 支持自然语言自动触发')
 const dependenciesOf = id => commands.find(command => command.id === id).calls.map(call => call.id)
@@ -18,6 +20,7 @@ assert.equal(ids.length, 60, '应有 60 条命令')
 assert.equal(new Set(ids).size, ids.length, '命令 id 不应重复')
 for (const command of commands) {
   assert.ok(command.zh && command.en && command.en !== '>-', command.id)
+  assert.equal(command.sources.zh, `${zhSkills}/${command.id}/SKILL.md`, `命令中文来源错误：${command.id}`)
   assert.ok(command.example.startsWith(`/pstack:${command.id} `), command.id)
   assert.ok(home.includes(command.example), `首页未展示完整示例：${command.id}`)
   for (const source of Object.values(command.sources).filter(Boolean)) {
@@ -40,6 +43,13 @@ for (const playbook of playbooks) {
     assert.ok(typeof playbook[key] === 'string' && playbook[key].trim(), `流程 ${playbook.id || '?'} 缺少 ${key}`)
   }
   assert.ok(Array.isArray(playbook.skills), `流程 ${playbook.id} 的 skills 应为数组`)
+  const article = playbooksHtml.match(new RegExp(`<article\\b[^>]*id="${playbook.id}"[^>]*>([\\s\\S]*?)</article>`))?.[1]
+  assert.ok(article, `未渲染流程：${playbook.id}`)
+  if (playbook.id === 'orchestrate') {
+    assert.ok(article.includes('暂无原文') && !article.includes('href="https://github.com/'), 'orchestrate 暂无对应原文')
+  } else {
+    assert.ok(article.includes(`href="${zhSkills}/poteto-mode/playbooks/${playbook.id}.md"`), `流程中文来源错误：${playbook.id}`)
+  }
 }
 
 const changelog = JSON.parse(await readFile(new URL('data/changelog.json', docs), 'utf8'))

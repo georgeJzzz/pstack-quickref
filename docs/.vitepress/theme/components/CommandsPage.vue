@@ -103,7 +103,7 @@ async function copyExample(command) {
         </template>
       </div>
       <a v-if="command.id === 'poteto-mode'" :href="withBase('/playbooks.html')">查看 Playbook 流程目录</a>
-      <p class="zh">{{ command.zh }}<a v-if="command.sources.zh" class="src" :href="command.sources.zh" title="中文来源">中文源</a><span v-else class="src muted" title="中文仓库尚未收录">本表补译</span></p>
+      <p class="zh">{{ command.zh }}<a class="src" :href="command.sources.zh" title="中文来源">中文源</a></p>
       <p lang="en" class="en">{{ command.en }}<a class="src" :href="command.sources.en" title="English source">英文源</a></p>
       <div class="topics"><span v-for="tag in command.tags" :key="tag" class="tag">{{ tag }}</span></div>
       <div class="example">
@@ -155,7 +155,6 @@ h2:target { border-radius: 3px; background: var(--vp-c-brand-soft); }
 a.mode { text-decoration: none; }
 .src { margin-left: 7px; font-size: 12px; color: var(--vp-c-text-3); text-decoration: none; white-space: nowrap; border-bottom: 1px dotted var(--vp-c-divider); }
 .src:hover { color: var(--vp-c-brand-1); border-bottom-color: currentColor; }
-.src.muted { opacity: .7; border-bottom: 0; }
 .mode.auto { color: var(--vp-c-green-1); background: var(--vp-c-green-soft); }
 .mode.workflow { color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 .mode.manual { color: var(--vp-c-text-2); background: var(--vp-c-default-soft); }

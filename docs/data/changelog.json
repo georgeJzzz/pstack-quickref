@@ -1,5 +1,15 @@
 [
   {
+    "id": "pstack-zh-sources",
+    "date": "2026-12-14",
+    "type": "site",
+    "title": "中文来源统一切换到 pstack-zh",
+    "summary": "60 条命令和 22 条 Playbook 可直接查看中文原文。保留 orchestrate 的流程说明，并标注暂无原文。",
+    "links": [
+      { "label": "pstack-zh 中文技能目录", "href": "https://github.com/georgeJzzz/pstack-zh/tree/main/pstack/skills" }
+    ]
+  },
+  {
     "id": "unify-sheet-layout",
     "date": "2026-12-09",
     "type": "site",

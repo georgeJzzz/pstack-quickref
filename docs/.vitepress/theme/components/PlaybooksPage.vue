@@ -32,10 +32,14 @@ function reset() {
     <p v-if="!matches.length">没有匹配的流程。请更换关键词或分组。</p>
     <section v-for="section in sections" :key="section.name"><h2>{{ section.name }}</h2><div class="grid">
       <article v-for="row in section.rows" :id="row.id" :key="row.id">
-        <div class="top"><h3><a :href="`#${row.id}`">{{ row.id }}</a></h3><nav class="languages" :aria-label="`${row.id} 原文`">
-          <a :href="`https://github.com/pstack-pro/pstack-claude-zh/blob/main/skills/poteto-mode/playbooks/${row.id}.md`" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 中文原文（新标签页）`">zh-cn</a>
-          <a v-if="row.id !== 'orchestrate'" :href="`https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/${row.id}.md`" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 英文原文（新标签页）`">en</a>
-        </nav></div>
+        <div class="top">
+          <h3><a :href="`#${row.id}`">{{ row.id }}</a></h3>
+          <span v-if="row.id === 'orchestrate'" class="languages">暂无原文</span>
+          <nav v-else class="languages" :aria-label="`${row.id} 原文`">
+            <a :href="`https://github.com/georgeJzzz/pstack-zh/blob/main/pstack/skills/poteto-mode/playbooks/${row.id}.md`" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 中文原文（新标签页）`">zh-cn</a>
+            <a :href="`https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/${row.id}.md`" target="_blank" rel="noopener noreferrer" :aria-label="`${row.id} 英文原文（新标签页）`">en</a>
+          </nav>
+        </div>
         <span class="subtitle">{{ row.title }}</span><p>{{ row.when }}</p><p class="result"><span>交付结果</span>{{ row.output }}</p>
         <details v-if="row.skills.length" class="skills"><summary>使用的其他 skill <span class="total">{{ row.skills.length }} 项</span><span class="peek"> · {{ row.skills.slice(0, 3).join(' · ') }}{{ row.skills.length > 3 ? ' …' : '' }}</span></summary>
           <div class="links"><template v-for="skill in row.skills" :key="skill"><a v-if="commandIds.has(skill)" :href="withBase(`/#${skill}`)" target="_blank" rel="noopener noreferrer">{{ skill }}</a><span v-else class="external">{{ skill }}（表外）</span></template></div>
