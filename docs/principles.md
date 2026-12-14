@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 工程原则
+title: principle 速查
 ---
 
 <script setup>

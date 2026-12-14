@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Playbook 流程目录
+title: playbook 速查
 ---
 
 <script setup>

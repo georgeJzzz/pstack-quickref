@@ -49,7 +49,63 @@ try {
     const capture = async name => {
       await layout()
       await page.evaluate(() => document.fonts.ready)
-      await page.screenshot({ path: output + '/' + name + '-' + width + '.png' })
+      await page.screenshot({ path: output + '/' + name + '-' + width + '.png', animations: 'disabled' })
+    }
+    async function checkNavigation() {
+      const nav = page.locator(mobile ? '.VPNavScreenMenu' : '.VPNavBarMenu')
+      const press = target => mobile ? target.tap() : target.click()
+      const link = name => nav.getByRole('link', { name, exact: true })
+      const toggle = name => nav.getByRole('button', { name: name + '菜单' })
+      const showNav = async () => {
+        if (mobile) await press(page.locator('.VPNavBarHamburger'))
+        await nav.waitFor()
+      }
+      async function expand(name, labels, selected) {
+        const before = page.url()
+        await press(toggle(name))
+        assert.equal(page.url(), before)
+        assert.equal(await toggle(name).getAttribute('aria-expanded'), 'true')
+        assert.deepEqual(await nav.locator('.options:visible a').allInnerTexts(), labels)
+        assert.equal(await nav.locator('.active [aria-current="page"]:visible').innerText(), selected)
+      }
+      async function follow(name, path, title = name) {
+        await press(link(name))
+        await page.waitForURL(url + path)
+        await page.getByRole('heading', { name: title, level: 1, exact: true }).waitFor()
+        if (mobile) await nav.waitFor({ state: 'detached' })
+        assert.equal(await nav.locator('.options:visible').count(), 0)
+        await showNav()
+      }
+      await showNav()
+      assert.deepEqual(await nav.getByRole('link').allTextContents(), ['命令速查', '流程图解', '更新日志'])
+      const commands = ['pstack 命令速查', 'playbook 速查', 'principle 速查']
+      const flows = ['场景试算', '主流程图解']
+      await expand('命令速查', commands, commands[0])
+      await capture('nav-commands')
+      await follow('playbook 速查', 'playbooks.html')
+      await expand('命令速查', commands, commands[1])
+      await follow('principle 速查', 'principles.html')
+      await expand('命令速查', commands, commands[2])
+      await press(toggle('流程图解'))
+      assert.equal(await toggle('命令速查').getAttribute('aria-expanded'), 'false')
+      await follow('主流程图解', 'guide.html')
+      await expand('流程图解', flows, flows[1])
+      await press(toggle('流程图解'))
+      await follow('流程图解', 'scenarios.html', '场景试算')
+      await expand('流程图解', flows, flows[0])
+      await capture('nav-flows')
+      await follow('命令速查', '', 'pstack 命令速查')
+      if (!mobile) {
+        await toggle('命令速查').press('Enter')
+        await page.keyboard.press('Tab')
+        assert.ok(await link(commands[0]).evaluate(el => el === document.activeElement))
+        await page.keyboard.press('Escape')
+        assert.ok(await toggle('命令速查').evaluate(el => el === document.activeElement))
+        assert.equal(await toggle('命令速查').getAttribute('aria-expanded'), 'false')
+        await press(toggle('流程图解'))
+        await page.locator('.sheet h1').click()
+        assert.equal(await toggle('流程图解').getAttribute('aria-expanded'), 'false')
+      }
     }
     async function copy(locator, value) {
       await locator.click()
@@ -58,6 +114,8 @@ try {
       assert.equal(clipboard.replaceAll('\r\n', '\n'), value)
     }
 
+    await go('')
+    await checkNavigation()
     await go('')
     const search = page.locator('input[type=search]')
     const active = mobile ? '.chosen .detail' : 'aside .detail'

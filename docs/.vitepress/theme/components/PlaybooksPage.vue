@@ -36,7 +36,7 @@ function reset() {
 <template>
   <div class="directory"><main class="sheet">
     <header class="intro">
-      <h1>Playbook 流程目录</h1>
+      <h1>playbook 速查</h1>
       <p>在 <code>{{ formatCommand('/pstack:poteto-mode', host) }}</code> 后描述目标。技能列表只列当前流程步骤直接使用的技能，含按条件执行的步骤。全局规则和继承流程请查阅原文。</p>
       <HostGuide v-model="host" />
     </header>

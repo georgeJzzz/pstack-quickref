@@ -25,7 +25,7 @@ function choose(group) {
 <template>
   <main class="sheet quick">
     <header class="intro">
-      <div><h1>工程原则</h1><p>发现代理偏离目标时，复制一句话发回当前对话。<a :href="sourceUrl('en', 'poteto-mode') + '#principles'">查看触发规则 ↗</a></p></div>
+      <div><h1>principle 速查</h1><p>发现代理偏离目标时，复制一句话发回当前对话。<a :href="sourceUrl('en', 'poteto-mode') + '#principles'">查看触发规则 ↗</a></p></div>
       <HostGuide v-model="host" />
     </header>
     <div class="row tabs" role="group" aria-label="原则分类">

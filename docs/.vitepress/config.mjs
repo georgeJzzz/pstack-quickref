@@ -12,11 +12,27 @@ export default defineConfig({
     darkModeSwitchLabel: '深色模式',
     sidebarMenuLabel: '目录',
     nav: [
-      { text: '命令速查', link: '/' },
-      { text: '主流程图解', link: '/guide' },
-      { text: '场景试算', link: '/scenarios' },
-      { text: 'Playbook 目录', link: '/playbooks' },
-      { text: '工程原则', link: '/principles' },
+      {
+        component: 'SplitNav',
+        props: {
+          text: '命令速查',
+          items: [
+            { text: 'pstack 命令速查', slug: 'index' },
+            { text: 'playbook 速查', slug: 'playbooks' },
+            { text: 'principle 速查', slug: 'principles' }
+          ]
+        }
+      },
+      {
+        component: 'SplitNav',
+        props: {
+          text: '流程图解',
+          items: [
+            { text: '场景试算', slug: 'scenarios' },
+            { text: '主流程图解', slug: 'guide' }
+          ]
+        }
+      },
       { text: '更新日志', link: '/changelog' }
     ]
   }
