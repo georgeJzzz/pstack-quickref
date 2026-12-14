@@ -9,10 +9,10 @@ import { sceneLink } from '../../../data/guide.mjs'
 import HostGuide from './HostGuide.vue'
 
 const host = ref('claude')
-const { state, clearId } = useSelection('playbooks', { query: '', group: '' }, records.map(row => row.id), id => {
+const { state, clearId, follow } = useSelection('playbooks', { query: '', group: '' }, records.map(row => row.id), id => {
   if (!matches.value.some(row => row.id === id)) clearFilters()
   reveal(id)
-}, { keepFiltersOnHashChange: true })
+})
 const search = ref(null)
 const groups = [...new Set(records.map(row => row.group))]
 const commandIds = new Set(commands.map(command => command.id))
@@ -72,7 +72,7 @@ function reset() {
         <article v-for="row in section.rows" :id="row.id" :key="row.id" class="panel"
           :aria-current="state.id === row.id ? 'location' : undefined" tabindex="-1">
           <div class="row apart">
-            <a class="identifier" :href="'#' + row.id">{{ row.id }}</a>
+            <a class="identifier vp-raw" :href="'#' + row.id" @click="follow($event, row.id)">{{ row.id }}</a>
             <nav class="sources" :aria-label="row.id + ' 原文'">
               <a :href="sourceUrl('zh', row.id, true)" target="_blank" rel="noopener noreferrer" :aria-label="row.id + ' 中文原文（新标签页）'">中 ↗</a>
               <a :href="sourceUrl('en', row.id, true)" target="_blank" rel="noopener noreferrer" :aria-label="row.id + ' 英文原文（新标签页）'">英 ↗</a>

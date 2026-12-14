@@ -17,10 +17,10 @@
 
 ## 交互速查
 
-首页可在卡片与列表之间切换。桌面端的卡片会更新右侧详情，窄屏在卡片内展开。可直接分享命令锚点，例如 `/#sharpen`。从目录或试算结果点进技能后，浏览器后退可以恢复本次浏览的输入与筛选。刷新后只恢复地址里的选择和已保存的命令环境。
+首页可在卡片与列表之间切换。桌面端的卡片会更新右侧详情，窄屏在卡片内展开。可直接分享命令锚点，例如 `/#sharpen`。选中流程后重新筛选并选另一条，后退一次可恢复上一条流程及当时的筛选。输入和筛选只在当前标签页内存中保留，刷新后只恢复地址里的选择和已保存的命令环境。
 
 - [主流程图解](docs/.vitepress/theme/components/GuidePage.vue) 用滚动漂移说明四个教学阶段。它们是本例的讲解顺序，其他任务按各自流程执行。
-- [场景试算](docs/.vitepress/theme/components/ScenarioPage.vue) 在本地匹配任务描述。匹配器不调用模型，输入不写入链接。直接访问 `/scenarios.html#bug-fix` 可以打开示例。
+- [场景试算](docs/.vitepress/theme/components/ScenarioPage.vue) 在本地匹配任务描述。识别到只读、暂不修复或禁止合并等要求时，排除冲突的候选。手动选择冲突流程时仍可阅读步骤，页面提示冲突并隐藏复制区。匹配依赖中英文规则，发送前请核对提示词。直接访问 `/scenarios.html#bug-fix` 可以打开示例。
 - [工程原则](docs/.vitepress/theme/components/PrinciplesPage.vue) 支持分类浏览。纠偏句可原样发给代理，切换环境只改变斜杠命令格式。
 
 ### 更新内容
@@ -31,7 +31,8 @@
 | [原则详情](docs/data/principles.json) | 以 poteto-mode 的 Principles 分组和各原则正文为准。scenario 是站内建议，action 是可复制的纠偏措辞。 |
 | [场景](docs/data/scenarios.json) | 按剧本核对 steps 摘要。sample、check、related 是示例、验收建议和相关场景。 |
 | [关系与标签](docs/data/guide.mjs) | 直接或有条件引用沿用 playbooks.json 的 skills 反向查询。让实际调用与建议保持分开。 |
-| [意图规则](docs/data/match.mjs) | 增减剧本时同步更新主要信号、辅助线索和[中英文回归样本](scripts/match-cases.json)。 |
+| [意图规则](docs/data/match.mjs) | 增减剧本时同步更新主要信号、约束条件和[中英文回归样本](scripts/match-cases.json)。在[匹配检查](scripts/check-match.mjs)中同时验证首选和禁止出现的候选。 |
+| [命令搜索](docs/data/command-format.mjs) | 维护“探索”“编写代码”“调试失败问题”等常见说法对应的技能，保留命令名和完整示例的精确查找。 |
 
 详情数据与对应的命令或剧本一同计算核对指纹。先阅读 `npm run check:upstream` 的差异并核实内容，再按上文记录。切换上游版本时还要检查图解中的条件、锚点和快速试算按钮。
 

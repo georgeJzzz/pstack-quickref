@@ -1,41 +1,71 @@
 import { reactive, onMounted, onUnmounted, onBeforeUnmount, nextTick } from 'vue'
 
-// Store per-view filters only in this tab's memory. Task text stays out of URLs.
+// Keep task text in this tab's memory, never in URLs or history.state.
 const snapshots = new Map()
-export function useSelection(page, initial, ids, onSelect, { keepFiltersOnHashChange = false } = {}) {
+let sequence = 0
+function pushEntry(url) {
+  const marker = window.navigation?.currentEntry ? {} : { quickrefEntry: performance.timeOrigin + '-' + ++sequence }
+  history.pushState(marker, '', url)
+}
+
+export function useSelection(page, initial, ids, onSelect) {
   const state = reactive({ ...initial, id: '' })
   let hash = ''
   let path
-  const key = () => page + '#' + hash
-  function save() {
-    snapshots.set(key(), { ...state })
+  let key
+  let editing = false
+  // Two visits to the same anchor may have different filters.
+  const entryKey = () => window.navigation?.currentEntry?.key ?? history.state?.quickrefEntry ?? page + '#' + hash
+  function save(target = key) {
+    snapshots.set(target, { filters: { ...state }, editing })
+    if (snapshots.size > 100) snapshots.delete(snapshots.keys().next().value)
   }
-  function restore(keepFilters = false) {
+  function restore() {
     hash = location.hash.slice(1)
+    key = entryKey()
     const id = ids.includes(hash) ? hash : ''
-    if (!keepFilters || !id) Object.assign(state, snapshots.get(key()) || initial)
-    state.id = id
-    if (id) onSelect?.(id)
+    const snapshot = snapshots.get(key)
+    editing = snapshot?.editing ?? false
+    Object.assign(state, snapshot?.filters ?? initial)
+    activate(id)
   }
-  function pop(event) {
-    if (location.pathname !== path || location.hash.slice(1) === hash) return
+  function activate(id) {
+    state.id = id
+    if (id) {
+      onSelect?.(id)
+      // Vue updates v-model before the filter's input handler runs.
+      save()
+    }
+  }
+  function pop() {
+    if (location.pathname !== path || (location.hash.slice(1) === hash && entryKey() === key)) return
     save()
-    // VitePress emits hashchange for in-page links. Back and forward fire popstate first.
-    restore(keepFiltersOnHashChange && event.type === 'hashchange')
+    restore()
   }
   function select(id) {
     if (hash !== id) {
-      save()
+      if (!editing) save()
       hash = id
-      history.pushState({ ...history.state, scrollPosition: scrollY }, '', id ? '#' + id : location.pathname)
+      if (editing) history.replaceState(history.state, '', '#' + id)
+      else pushEntry('#' + id)
+      key = entryKey()
+      editing = false
     }
-    state.id = id
-    onSelect?.(id)
+    activate(id)
   }
   function clearId() {
     if (!hash) return
+    // The first filter edit starts a new entry. Selecting a result finishes
+    // that entry so Back returns to the previous selection in one step.
     hash = state.id = ''
-    history.replaceState(history.state, '', location.pathname)
+    pushEntry(location.pathname + location.search)
+    key = entryKey()
+    editing = true
+  }
+  function follow(event, id) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    select(id)
   }
   onMounted(() => {
     path = location.pathname
@@ -43,12 +73,16 @@ export function useSelection(page, initial, ids, onSelect, { keepFiltersOnHashCh
     window.addEventListener('hashchange', pop)
     window.addEventListener('popstate', pop)
   })
-  onBeforeUnmount(save)
+  onBeforeUnmount(() => {
+    save()
+    // VitePress replaces the outgoing history.state with a scroll position.
+    if (!window.navigation?.currentEntry) save(page + '#' + hash)
+  })
   onUnmounted(() => {
     window.removeEventListener('hashchange', pop)
     window.removeEventListener('popstate', pop)
   })
-  return { state, select, clearId }
+  return { state, select, clearId, follow }
 }
 
 export async function reveal(id) {

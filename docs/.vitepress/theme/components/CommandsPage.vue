@@ -16,7 +16,7 @@ const ready = ref(false)
 const pane = ref(null)
 const nameOf = id => formatCommand('/pstack:' + id, host.value)
 const filters = { query: '', kind: '', invocation: '', selectedTags: [] }
-const { state, select, clearId } = useSelection('commands', { ...filters, list: false }, commands.map(item => item.id), id => {
+const { state, select, clearId, follow } = useSelection('commands', { ...filters, list: false }, commands.map(item => item.id), id => {
   if (!matches.value.some(item => item.id === id)) Object.assign(state, filters)
   reveal(id)
 })
@@ -103,7 +103,7 @@ function pick(id) {
         <article v-for="command in matches" :key="command.id" class="entry panel" :aria-labelledby="command.id"
           :class="{ chosen: !state.list && (state.id === command.id || desktop && current.id === command.id) }">
           <div class="row apart">
-            <h2 :id="command.id" tabindex="-1"><a :href="'#'+command.id">{{ nameOf(command.id) }}</a></h2>
+            <h2 :id="command.id" tabindex="-1"><a class="vp-raw" :href="'#'+command.id" @click="follow($event, command.id)">{{ nameOf(command.id) }}</a></h2>
             <span class="badge">{{ command.kind === 'principle' ? '工程原则' : command.tags[0] }}</span>
           </div>
           <template v-if="!state.list && (desktop || state.id !== command.id)">

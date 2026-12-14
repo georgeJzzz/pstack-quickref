@@ -5,7 +5,7 @@ import { playbooks } from '../../../data/index.js'
 import { bookById, commandById, skillLink, titleOf } from '../../../data/guide.mjs'
 import scenarios from '../../../data/scenarios.json'
 import principles from '../../../data/principles.json'
-import { rankPlaybooks } from '../../../data/match.mjs'
+import { rankPlaybooks, taskLimits } from '../../../data/match.mjs'
 import { sourceUrl } from '../../../data/relations.mjs'
 import { formatCommand } from '../../../data/command-format.mjs'
 import { useSelection } from '../composables/useSelection.js'
@@ -24,6 +24,7 @@ const top = computed(() => candidates.value[0])
 const close = computed(() => candidates.value.filter(item => item.score >= top.value.score - 1))
 const book = computed(() => state.id ? bookById[state.id] : top.value?.row)
 const scene = computed(() => scenarios[book.value?.id])
+const conflict = computed(() => state.id && taskLimits(state.query).conflict(state.id))
 const prompt = computed(() => {
   const query = state.query.trim().replace(/^\/(?:pstack:)?poteto-mode\s*/i, '')
   const task = query && query !== book.value.id && query !== book.value.title ? query : scene.value.sample
@@ -68,7 +69,8 @@ function choose(id) {
       </div>
     </section>
     <div role="status" class="status">
-      <template v-if="state.id">已选择「{{ book.title }}」。{{ state.query ? '保留了你的描述，请核对验收条件。' : '下方展示这个流程的示例。' }}</template>
+      <template v-if="conflict">{{ conflict }}，与「{{ book.title }}」冲突。请改选流程或修改描述后再复制提示词。</template>
+      <template v-else-if="state.id">已选择「{{ book.title }}」。{{ state.query ? '保留了你的描述，请核对验收条件。' : '下方展示这个流程的示例。' }}</template>
       <template v-else-if="book">{{ top.reason }} · {{ book.when }}。{{ close.length > 1 ? '可能有多种意图，点击下方候选比较适用条件。' : '推荐仅供选型，实际流程由代理判断。' }}</template>
       <template v-else-if="state.query.trim()">线索不足。请补充具体动作、异常现象或完成条件，也可以手动选一条流程。</template>
       <template v-else>从上方示例开始，或按任务类型挑选流程。</template>
@@ -88,7 +90,7 @@ function choose(id) {
         <p v-if="book.hostNote" class="muted">{{ book.hostNote }}</p>
       </section>
       <section>
-        <div class="prompt">
+        <div v-if="!conflict" class="prompt">
           <div class="row apart"><strong>可直接发送的提示词</strong><span class="badge">{{ host === 'cursor' ? 'Cursor' : 'Claude Code' }}</span></div>
           <code>{{ prompt }}</code><CopyButton :text="prompt" label="复制提示词" />
         </div>
