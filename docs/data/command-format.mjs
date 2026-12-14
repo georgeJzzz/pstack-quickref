@@ -1,3 +1,5 @@
+import { titleOf } from './guide.mjs'
+
 export function formatCommand(value, host) {
   return host === 'cursor' ? value.replace(/^\/pstack:/, '/') : value
 }
@@ -13,6 +15,6 @@ export function searchCommands(commands, query) {
   const prefix = text.replace(/^\/(?:pstack:)?/, '')
   if (text.startsWith('/')) return commands.filter(command => command.id.startsWith(prefix))
   return commands.filter(command =>
-    [command.id, command.zh, command.en, ...command.tags].some(value => value.toLowerCase().includes(text))
+    [command.id, titleOf(command.id), command.zh, command.en, ...command.tags].some(value => value.toLowerCase().includes(text))
   ).sort((a, b) => Number(b.id === text) - Number(a.id === text))
 }

@@ -1,0 +1,90 @@
+{
+  "feature": {
+    "zh": "请在收藏夹加入按名称排序的功能",
+    "en": "Add keyboard shortcuts to the inbox"
+  },
+  "bug-fix": {
+    "zh": "设置页一保存就闪退，帮忙排除问题",
+    "en": "The export button is broken after the upgrade"
+  },
+  "refactoring": {
+    "zh": "重构权限判断，不要改变现有返回值",
+    "en": "Simplify the parser while preserving its current output"
+  },
+  "perf-issue": {
+    "zh": "订单页面的数据越来越多，首屏变得很慢",
+    "en": "The timeline is slow on large projects"
+  },
+  "hillclimb": {
+    "zh": "做多轮试验压低图片处理的平均耗时",
+    "en": "Keep optimizing search throughput until we hit 500 requests per second"
+  },
+  "prototype": {
+    "zh": "先试做两种导航，再给我选型建议",
+    "en": "Compare three navigation mockups before we commit to one"
+  },
+  "visual-parity": {
+    "zh": "把新版导出面板还原到设计稿，逐像素核验",
+    "en": "Match the screenshot of the old dashboard exactly"
+  },
+  "investigation": {
+    "zh": "我想知道登录时为什么要发两次请求，暂时只读",
+    "en": "How does the worker route jobs to queues?"
+  },
+  "runtime-forensics": {
+    "zh": "观察当前进程，查明没有操作时的高负载",
+    "en": "Attach to the running app and identify what holds the objects"
+  },
+  "trace-forensics": {
+    "zh": "这份堆快照里是哪条引用链保留了节点",
+    "en": "Analyze the attached CPU profile and find the hottest frame"
+  },
+  "authoring-a-skill": {
+    "zh": "帮我生成一个规范周报格式的技能",
+    "en": "Write a skill for checking changelog entries"
+  },
+  "eval": {
+    "zh": "评测两个版本的提示词，加入负例做对照",
+    "en": "Run a blind comparison of both skill variants"
+  },
+  "opening-a-pr": {
+    "zh": "把当前分支的提交整理后发起合并请求",
+    "en": "Raise a pull request for my latest edits"
+  },
+  "babysit": {
+    "zh": "帮我看护这个PR，处理评审讨论",
+    "en": "Watch CI and resolve open review threads for PR 61"
+  },
+  "shipping": {
+    "zh": "把已经验证通过的补丁从栈底开始合入",
+    "en": "Land the verified portion of the stack from the bottom"
+  },
+  "autonomous-run": {
+    "zh": "我要睡觉了，整晚继续推进，直到检查通过",
+    "en": "Keep working on the migration overnight until the tests pass"
+  },
+  "autopilot-full": {
+    "zh": "让多个独立PR各自跑验证，绿了自动合并",
+    "en": "Run these independent PRs in parallel and merge the approved ones"
+  },
+  "autopilot-stack": {
+    "zh": "搭建依赖栈，验证之后交给我合并",
+    "en": "Build a PR stack and hand off after CI, no merge"
+  },
+  "session-pickup": {
+    "zh": "接着昨天未做完的分支工作往下做",
+    "en": "Resume the previous session from the last verified step"
+  },
+  "pause-safely": {
+    "zh": "先停一下，把进度存好方便明天继续",
+    "en": "Pause at the next safe checkpoint and leave a handoff"
+  },
+  "multi-phase-plan": {
+    "zh": "把计费改版拆分成几个PR，先给依赖清单",
+    "en": "Plan the rollout in three phases with separate acceptance criteria"
+  },
+  "worktree-cleanup": {
+    "zh": "磁盘告急，清理不用的工作树",
+    "en": "Remove stale worktrees after checking for pending edits"
+  }
+}

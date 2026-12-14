@@ -1,0 +1,254 @@
+{
+  "architect": {
+    "title": "设计模块与接口",
+    "input": "给出要改变的行为和受影响的系统",
+    "output": "得到两套结构及取舍，确定类型与边界后再写实现。",
+    "compare": "arena",
+    "difference": "希望实际跑出多份候选再择优时用"
+  },
+  "arena": {
+    "title": "并行比较候选方案",
+    "input": "同一个任务、约束和评选标准",
+    "output": "比较独立产物，选出底稿并吸收其余方案的优点。",
+    "compare": "swarm",
+    "difference": "各自负责不同部分、最后汇总时用"
+  },
+  "automate-me": {
+    "title": "提炼个人工作模式",
+    "input": "能体现习惯的会话和反复出现的选择",
+    "output": "生成适合自己的模式技能，核对它学到了哪些偏好。",
+    "compare": "reflect",
+    "difference": "只复盘本次会话并提出改进时用"
+  },
+  "benchmark-checklist": {
+    "title": "核对性能数字",
+    "input": "实测数据、工作负载、运行方式和基线",
+    "output": "明确瓶颈及可复现性，说明哪些结论仍缺证据。",
+    "compare": "blast-radius",
+    "difference": "要找改动影响的其他路径时用"
+  },
+  "blast-radius": {
+    "title": "排查改动影响",
+    "input": "待交付的差异及依赖它的业务行为",
+    "output": "列出可能受损的路径，并用实际运行结果证明安全前提。",
+    "compare": "interrogate",
+    "difference": "需要多人独立质疑整体方案时用"
+  },
+  "bro": {
+    "title": "用大白话再说一遍",
+    "input": "上一条解释和目标读者",
+    "output": "保留原意，换成对方能听懂的说法。",
+    "compare": "teach",
+    "difference": "需要从代码出发重新讲解系统时用"
+  },
+  "correct": {
+    "title": "防止同类错误再犯",
+    "input": "仓库里反复出现的错误和历史反例",
+    "output": "用最合适的结构或自动检查挡住旧错，并让旧例触发检查。",
+    "compare": "reflect",
+    "difference": "先收集经验、等确认后再改时用"
+  },
+  "create-formal-verification-skill": {
+    "title": "创建形式化验证",
+    "input": "业务不变量、状态与可能交错的动作",
+    "output": "建立可重复检查模型或证明的项目技能，明确验证边界。",
+    "compare": "create-verification-skill",
+    "difference": "要从用户界面验证操作时用"
+  },
+  "create-verification-skill": {
+    "title": "创建操作验证技能",
+    "input": "应用入口、用户路径和预期可见结果",
+    "output": "生成可复用的项目验证技能，覆盖实际操作和结果检查。",
+    "compare": "maintain-verification-skill",
+    "difference": "已有验证技能需要更新时用"
+  },
+  "figure-it-out": {
+    "title": "为复杂任务设计流程",
+    "input": "跨模块目标、明确限制和完成条件",
+    "output": "设计可追溯的步骤，逐项验证关键判断并保留决策记录。",
+    "compare": "poteto-mode",
+    "difference": "常规工作可让主入口选择现有流程"
+  },
+  "how": {
+    "title": "追踪系统运行路径",
+    "input": "一个操作入口、功能或待修改的位置",
+    "output": "得到从入口到关键模块的只读说明及改动落点。",
+    "compare": "why",
+    "difference": "想知道当初为何这样设计时用"
+  },
+  "in-your-own-words": {
+    "title": "复述需求与目标",
+    "input": "有歧义的原始请求和背景",
+    "output": "用自己的话复述目标与所解决的问题，供你核对。",
+    "compare": "sharpen",
+    "difference": "目标已明确、需要改写为更可验证的任务时用"
+  },
+  "interrogate": {
+    "title": "独立复核方案",
+    "input": "待质疑的设计、分支或差异",
+    "output": "汇总经复跑确认的问题，先交证据，暂不修复。",
+    "compare": "arena",
+    "difference": "目的是生成和选择候选时用"
+  },
+  "ketchup": {
+    "title": "快速追上进度",
+    "input": "离开前的最后一条消息和后续对话",
+    "output": "简述变化及待决定事项，适合回到当前会话时阅读。",
+    "compare": "recall",
+    "difference": "跨多次会话恢复上下文时用"
+  },
+  "ketchup-video": {
+    "title": "用短视频回顾进展",
+    "input": "变更过程、可展示的画面和需要决定的问题",
+    "output": "生成带字幕的回顾视频，并在视频下列出待决事项。",
+    "compare": "ketchup",
+    "difference": "只需文字摘要时用"
+  },
+  "maintain-formal-verification-skill": {
+    "title": "更新模型与证明",
+    "input": "已有模型、代码差异和原有不变量",
+    "output": "重新验证模型，分清规范过时与实现错误。",
+    "compare": "statechart",
+    "difference": "只想检查并看懂状态图时用"
+  },
+  "maintain-verification-skill": {
+    "title": "校准项目验证步骤",
+    "input": "现有验证技能、功能清单和应用入口",
+    "output": "对照真实操作修订过时的路径，汇总已验证的改动。",
+    "compare": "create-verification-skill",
+    "difference": "首次为项目搭建验证技能时用"
+  },
+  "make-bot-ui": {
+    "title": "搭建机器人控制面板",
+    "input": "要触发的任务和操作者使用的界面",
+    "output": "构建通过 webhook 触发机器人的入口，部署能力取决于运行环境。",
+    "compare": "automate-me",
+    "difference": "只需把工作习惯写成复用技能时用"
+  },
+  "no-comments": {
+    "title": "核查代码注释",
+    "input": "要审查的文件或差异",
+    "output": "去掉重复说明，将值得保留的约束落实到代码。",
+    "compare": "no-prose",
+    "difference": "检查对象是写给代理的说明时用"
+  },
+  "no-prose": {
+    "title": "把代理说明变成检查",
+    "input": "规则文件和曾被违反的要求",
+    "output": "用类型、测试或校验规则替换可执行的文字约束。",
+    "compare": "correct",
+    "difference": "需要从历史错误开始归因时用"
+  },
+  "poteto-help": {
+    "title": "选择技能和排查用法",
+    "input": "你的任务、环境或当前遇到的偏差",
+    "output": "给出命令建议和用法。明确请求执行时可能转入主流程。",
+    "compare": "poteto-mode",
+    "difference": "已经明确目标和验收条件、要直接执行时用"
+  },
+  "poteto-mode": {
+    "title": "按目标执行任务",
+    "input": "目标、通过条件、已知线索及操作边界",
+    "output": "按匹配流程执行并返回证据。大型或无对应流程的任务另行规划。",
+    "compare": "poteto-help",
+    "difference": "只想询问用法时用"
+  },
+  "recall": {
+    "title": "恢复跨会话进度",
+    "input": "主题、时间范围和可用的工作记录",
+    "output": "对照对话与当前状态，交付已完成、未核实及下一步简报。",
+    "compare": "ketchup",
+    "difference": "只需补齐本轮对话的变化时用"
+  },
+  "reflect": {
+    "title": "提炼会话经验",
+    "input": "本轮协作记录和纠正过的问题",
+    "output": "先列出技能修改建议和未采用项，等你批准后再改。",
+    "compare": "correct",
+    "difference": "要直接防止历史问题重现时用"
+  },
+  "reframe": {
+    "title": "为模糊需求找到术语",
+    "input": "用自己的话描述要做的事情",
+    "output": "用领域术语重述需求，也给出相邻领域的看法。",
+    "compare": "sharpen",
+    "difference": "需要补齐原始材料和验收证据时用"
+  },
+  "setup-pstack": {
+    "title": "配置角色与预算",
+    "input": "运行环境、各角色的模型选择和预算档位",
+    "output": "将配置写到对应环境的常驻规则中，核对哪些角色继承主会话。",
+    "compare": "poteto-help",
+    "difference": "还在了解各档差异时用"
+  },
+  "sharpen": {
+    "title": "补齐任务的验收依据",
+    "input": "准备交给代理的一段原始提示词",
+    "output": "只返回分析和改写后的提示词，不执行任务。核对改写稿后，把它接在主入口命令后发送。",
+    "compare": "reframe",
+    "difference": "还没找到准确术语时先用"
+  },
+  "show-me-your-work": {
+    "title": "留下决策与证据",
+    "input": "长任务目标、尝试记录及验证结果",
+    "output": "用 TSV 逐行记录做了什么、为什么、证据和结果，便于事后核查。",
+    "compare": "ketchup",
+    "difference": "现在只需一份短简报时用"
+  },
+  "statechart": {
+    "title": "看懂状态和证明",
+    "input": "TLA+ 模型或 Lean 4 证明文件",
+    "output": "运行检查并以 Mermaid 展示状态转换或证明结构。",
+    "compare": "create-formal-verification-skill",
+    "difference": "要为项目建立长期验证流程时用"
+  },
+  "swarm": {
+    "title": "并行分工与汇总",
+    "input": "可拆分的工作范围、相互独立的输出和验收要求",
+    "output": "分派不同任务，收齐结果后统一报告。",
+    "compare": "arena",
+    "difference": "想让多个候选做同一题时用"
+  },
+  "tdd": {
+    "title": "先复现失败再修复",
+    "input": "可观察的失败行为与可运行的测试入口",
+    "output": "先证明测试会失败，修复后重跑。代价过高时改用实际操作验证。",
+    "compare": "create-verification-skill",
+    "difference": "需要跨界面复用的验收流程时用"
+  },
+  "teach": {
+    "title": "讲清改动和设计原因",
+    "input": "想学懂的差异或系统、读者的已有知识",
+    "output": "用通俗语言串起运行过程和设计取舍。",
+    "compare": "how",
+    "difference": "只查实现路径时用"
+  },
+  "technical-writing": {
+    "title": "写可照做的技术文档",
+    "input": "目标读者、使用场景和真实操作步骤",
+    "output": "按读者目的组织教程、操作指南、参考或解释，写清预期结果。",
+    "compare": "unslop",
+    "difference": "只想删掉空泛表达时用"
+  },
+  "typescript-best-practices": {
+    "title": "审查 TypeScript 类型",
+    "input": "具体的 TS 或 TSX 文件及数据边界",
+    "output": "对照 TypeScript 规范检查类型、推断和收窄方式。",
+    "compare": "architect",
+    "difference": "需要先决定跨模块接口时用"
+  },
+  "unslop": {
+    "title": "去掉空话和套话",
+    "input": "原文、目标读者及必须保留的事实",
+    "output": "交付简洁具体的改写稿，保留可核实的信息。",
+    "compare": "bro",
+    "difference": "要把上一条技术答复换成口语时用"
+  },
+  "why": {
+    "title": "追查历史决策",
+    "input": "具体行为、代码位置或回归现象",
+    "output": "从提交与评审记录中区分作者原话、推断和未知项。",
+    "compare": "how",
+    "difference": "想了解代码现在如何运行时用"
+  }
+}

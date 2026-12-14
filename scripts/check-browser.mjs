@@ -1,0 +1,169 @@
+import assert from 'node:assert/strict'
+import { mkdir } from 'node:fs/promises'
+import { chromium } from 'playwright'
+import { serve } from 'vitepress'
+import commands from '../docs/data/commands.json' with { type: 'json' }
+import playbooks from '../docs/data/playbooks.json' with { type: 'json' }
+import principles from '../docs/data/principles.json' with { type: 'json' }
+import { correction, groups } from '../docs/data/guide.mjs'
+import { formatCommand } from '../docs/data/command-format.mjs'
+
+const base = '/pstack-quickref/'
+const output = '.theme-review/screens'
+await mkdir(output, { recursive: true })
+const browser = await chromium.launch()
+const { server } = await serve({ root: 'docs', port: 0, base })
+const errors = []
+try {
+  const url = 'http://127.0.0.1:' + server.address().port + base
+  for (const width of [1440, 390]) {
+    const mobile = width === 390
+    const context = await browser.newContext({
+      viewport: { width, height: mobile ? 844 : 1080 },
+      permissions: ['clipboard-read', 'clipboard-write'], isMobile: mobile, hasTouch: mobile
+    })
+    const page = await context.newPage()
+    page.setDefaultTimeout(4500)
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
+    page.on('response', res => { if (res.status() >= 400) errors.push(res.url()) })
+    const visible = selector => page.locator(selector).first().waitFor({ state: 'visible' })
+    const go = async path => {
+      await page.goto(url + path, { waitUntil: 'networkidle' })
+      await visible('.sheet h1')
+    }
+    const button = name => page.getByRole('button', { name, exact: true })
+    const layout = async () => {
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url())
+    }
+    const capture = async name => {
+      await layout()
+      await page.evaluate(() => document.fonts.ready)
+      await page.screenshot({ path: output + '/' + name + '-' + width + '.png' })
+    }
+    async function copy(locator, value) {
+      await locator.click()
+      await page.waitForFunction(() => document.body.innerText.includes('已复制'))
+      const clipboard = await page.evaluate(() => navigator.clipboard.readText())
+      assert.equal(clipboard.replaceAll('\r\n', '\n'), value)
+    }
+
+    await go('')
+    const search = page.locator('input[type=search]')
+    const active = mobile ? '.chosen .detail' : 'aside .detail'
+    await button('查看详情 sharpen').click()
+    await visible(active)
+    assert.match(await page.locator(active).innerText(), /不执行任务/)
+    if (mobile) await page.locator('.chosen h2').evaluate(node => node.scrollIntoView({ block:'start' }))
+    await capture('commands')
+    await button('Cursor').click()
+    await copy(button('复制命令 sharpen'), '/sharpen')
+    const sample = commands.find(c => c.id === 'sharpen').example
+    await copy(button('复制 sharpen 完整示例'), formatCommand(sample, 'cursor'))
+    await search.fill(sample)
+    assert.equal(await page.locator('.entry').count(), 1)
+    await search.fill('/sharpen')
+    await button('列表').click()
+    await visible('.list .detail')
+    await button('卡片').click()
+    await button('清除筛选').click()
+    await page.locator('.controls select').last().selectOption('auto')
+    assert.equal(await page.locator('.entry').count(), 1)
+    await button('清除筛选').click()
+    await page.locator('.tag-filter summary').click()
+    await page.locator('.chip input').first().check()
+    assert.ok(await page.locator('.entry').count() < commands.length)
+    await button('清除筛选').click()
+    await button('查看详情 sharpen').focus()
+    await page.keyboard.press('Enter')
+    await page.locator(active + ' a[href="#poteto-mode"]').first().click()
+    await visible(active + ' a[href$="guide.html"]')
+    await page.goBack()
+    await visible('.chosen[aria-labelledby="sharpen"]')
+    await page.goForward()
+    await visible('.chosen[aria-labelledby="poteto-mode"]')
+    if (!mobile) {
+      for (const row of commands) {
+        await page.locator('[aria-labelledby="' + row.id + '"] .more').click()
+        assert.equal(await page.locator('aside .prompt code').innerText(), formatCommand(row.example, 'cursor'), row.id)
+      }
+    }
+    await go('guide.html')
+    for (let i = 0; i < 4; i++) {
+      await page.locator('.stages button').nth(i).click()
+      assert.equal(await page.locator('.flow').count(), i + 1)
+      if (i === 2) await capture('guide')
+    }
+    await copy(button('复制完整指令'), await page.locator('.prompt code').innerText())
+    await page.locator('a[href$="scenarios.html#bug-fix"]').click()
+    await visible('article .prompt')
+    assert.match(await page.locator('article .prompt code').innerText(), /^\/poteto-mode /)
+    await search.fill('页面每隔 750ms 自动滚动，帮我复现并修复')
+    await visible('article .prompt')
+    assert.equal(await page.locator('article h2').innerText(), '修复缺陷')
+    await button('滚动漂移').click()
+    await page.evaluate(() => window.scrollTo(0,0))
+    await capture('scenarios')
+    await button('Claude Code').click()
+    const text = await page.locator('article .prompt code').innerText()
+    assert.match(text, /^\/pstack:poteto-mode /)
+    await copy(button('复制提示词'), text)
+    await page.locator('a[href$="#principle-fix-root-causes"]').click()
+    await visible('article.active#principle-fix-root-causes')
+    await page.goBack()
+    await visible('article .prompt')
+    assert.match(await search.inputValue(), /750ms/)
+    await search.fill('修复滚动卡顿的 bug')
+    assert.ok(await page.locator('.options .pill').count() >= 2)
+    await search.fill('???')
+    assert.equal(await page.locator('article').count(), 0)
+    for (const row of playbooks) {
+      await page.locator('.search select').selectOption(row.id)
+      assert.equal(await page.locator('article h2').innerText(), row.title)
+      await layout()
+    }
+    await button('重置').click()
+    assert.equal(await page.locator('.catalog button').count(), playbooks.length)
+    await go('principles.html')
+    await capture('principles')
+    for (const [group, name] of Object.entries(groups)) {
+      await page.locator('.tabs button').filter({ hasText: name }).click()
+      assert.equal(await page.locator('article').count(), Object.values(principles).filter(p => p.group === group).length)
+    }
+    await page.locator('.tabs button').first().click()
+    await copy(page.locator('#principle-fix-root-causes .copy'), correction('principle-fix-root-causes'))
+    await go('playbooks.html#bug-fix')
+    await search.fill('清理')
+    await page.locator('article .try').first().click()
+    await visible('article .prompt')
+    await page.goBack()
+    await visible('.directory')
+    assert.equal(await search.inputValue(), '清理')
+    await page.emulateMedia({ colorScheme:'dark' })
+    await go('#sharpen')
+    await visible('.chosen[aria-labelledby="sharpen"]')
+    assert.ok(await page.locator('html.dark').count())
+    await capture('dark')
+    if (!mobile) {
+      for (const testWidth of [320, 768, 912, 1170]) {
+        await page.setViewportSize({ width: testWidth, height: 860 })
+        for (const path of ['#sharpen', 'scenarios.html#refactoring', 'principles.html#principle-prove-it-works', 'guide.html#stage-4']) {
+          await page.goto(url + path)
+          await visible('.quick')
+          await layout()
+        }
+      }
+      await page.setViewportSize({ width, height: 1080 })
+      await go('#sharpen')
+    }
+    await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }) })
+    await button('复制命令 sharpen').click()
+    await visible('.chosen .copy:has-text("请手动复制")')
+    console.log('通过浏览器交互', width)
+    await context.close()
+  }
+  assert.deepEqual(errors, [])
+} finally {
+  server.close()
+  await browser.close()
+}

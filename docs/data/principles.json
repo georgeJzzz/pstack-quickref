@@ -1,0 +1,194 @@
+{
+  "principle-laziness-protocol": {
+    "group": "core",
+    "title": "用最小改动解决问题",
+    "when": "重构或准备再加一层抽象",
+    "pitfall": "为单一调用增加包装层",
+    "action": "把重复校验收回一处，删掉只负责转发的那一层。",
+    "scenario": "refactoring"
+  },
+  "principle-foundational-thinking": {
+    "group": "core",
+    "title": "先定数据结构",
+    "when": "开始写业务逻辑或安排并行任务",
+    "pitfall": "先写分支，后补数据模型",
+    "action": "先列核心类型、共享数据和写入者，再决定实现顺序。",
+    "scenario": "feature"
+  },
+  "principle-redesign-from-first-principles": {
+    "group": "core",
+    "title": "从新需求重新设计",
+    "when": "把新要求接入已有架构",
+    "pitfall": "每个入口各补一个特例",
+    "action": "假设这条需求从第一天就存在，重新画出最简单的接口，再对照现有实现。",
+    "scenario": "refactoring"
+  },
+  "principle-attack-the-premise": {
+    "group": "core",
+    "title": "验证共同前提",
+    "when": "两次修复都在同一处失败",
+    "pitfall": "换个写法继续依赖原假设",
+    "action": "写出两次修复共享的假设，先用独立实验验证它。",
+    "scenario": "bug-fix"
+  },
+  "principle-subtract-before-you-add": {
+    "group": "core",
+    "title": "先删再加",
+    "when": "扩展旧模块或准备重写",
+    "pitfall": "保留废弃分支又另加适配器",
+    "action": "先找出没有调用者的路径，验证并移除后再增加新行为。",
+    "scenario": "refactoring"
+  },
+  "principle-minimize-reader-load": {
+    "group": "core",
+    "title": "降低阅读负担",
+    "when": "一段逻辑要跨多层才能读懂",
+    "pitfall": "要求读者记住隐式状态",
+    "action": "缩小可变状态的作用域，合并只有一个调用者的跳转，让读者能顺着代码追到结果。",
+    "scenario": "refactoring"
+  },
+  "principle-outcome-oriented-execution": {
+    "group": "core",
+    "title": "向目标结构收敛",
+    "when": "有明确阶段边界的迁移",
+    "pitfall": "给很快会删除的中间态做兼容层",
+    "action": "列出最终结构和每个阶段的必要产物，去掉只服务过渡状态的改动。",
+    "scenario": "multi-phase-plan"
+  },
+  "principle-experience-first": {
+    "group": "core",
+    "title": "优先考虑使用体验",
+    "when": "交互和功能范围需要取舍",
+    "pitfall": "为了实现方便让用户反复输入",
+    "action": "按用户完成任务的路径走一遍，删掉多余操作，再说明取舍。",
+    "scenario": "feature"
+  },
+  "principle-exhaust-the-design-space": {
+    "group": "core",
+    "title": "比较可运行方案",
+    "when": "新交互或架构没有先例",
+    "pitfall": "凭直觉选第一版",
+    "action": "做两到三个可切换的原型，用同一任务比较后再推荐。",
+    "scenario": "prototype"
+  },
+  "principle-build-the-lever": {
+    "group": "core",
+    "title": "先做可复用的工具",
+    "when": "批量处理、迁移或反复测量",
+    "pitfall": "手工改完后无法复查",
+    "action": "先写能执行并验证改动的脚本，在一个样例上证明有效，再批量运行。",
+    "scenario": "hillclimb"
+  },
+  "principle-model-the-domain": {
+    "group": "architecture",
+    "title": "用结构表达业务规则",
+    "when": "状态分支越来越多",
+    "pitfall": "用多个布尔值组合隐含状态",
+    "action": "列出合法状态与允许的转换，用一个领域模型替代分散的条件。",
+    "scenario": "feature"
+  },
+  "principle-boundary-discipline": {
+    "group": "architecture",
+    "title": "让校验留在边界",
+    "when": "处理外部输入或框架适配",
+    "pitfall": "业务函数反复解析相同参数",
+    "action": "在入口解析并验证外部数据，让内部函数只接收已校验的类型。",
+    "scenario": "feature"
+  },
+  "principle-type-system-discipline": {
+    "group": "architecture",
+    "title": "用类型排除非法状态",
+    "when": "设计静态类型或函数签名",
+    "pitfall": "用断言掩盖互斥字段冲突",
+    "action": "用可区分的类型表示互斥状态，穷尽处理每个分支，删掉跳过校验的断言。",
+    "scenario": "refactoring"
+  },
+  "principle-make-operations-idempotent": {
+    "group": "architecture",
+    "title": "重试也能得到同一结果",
+    "when": "工作可能中断、重启或重复执行",
+    "pitfall": "重试导致重复写入",
+    "action": "在写入一半时中断，再重跑两次，证明最终状态与单次成功相同。",
+    "scenario": "bug-fix"
+  },
+  "principle-migrate-callers-then-delete-legacy-apis": {
+    "group": "architecture",
+    "title": "迁走调用方并删除旧接口",
+    "when": "内部接口替换",
+    "pitfall": "新旧入口长期并存",
+    "action": "找齐旧接口的调用方，在本次改动中迁完后删除旧入口并验证。",
+    "scenario": "refactoring"
+  },
+  "principle-separate-before-serializing-shared-state": {
+    "group": "architecture",
+    "title": "先隔离并发写入",
+    "when": "多个任务写同一份状态",
+    "pitfall": "一遇冲突就加全局锁",
+    "action": "给各并行任务分配独立输出，确认必须共享的部分再串行处理。",
+    "scenario": "feature"
+  },
+  "principle-prove-it-works": {
+    "group": "verification",
+    "title": "在真实产物上验证",
+    "when": "准备宣布工作完成",
+    "pitfall": "只给出编译通过的消息",
+    "action": "实际走一遍用户操作，展示最终写入的值和真实输出。",
+    "scenario": "shipping"
+  },
+  "principle-fix-root-causes": {
+    "group": "verification",
+    "title": "追到第一次出错的位置",
+    "when": "调试异常或回归",
+    "pitfall": "在崩溃处补一个空值判断",
+    "action": "追踪异常状态第一次产生的位置，用运行证据确认根因后再做最小修复。",
+    "scenario": "bug-fix"
+  },
+  "principle-sequence-verifiable-units": {
+    "group": "verification",
+    "title": "每一步都能独立验收",
+    "when": "安排多步改动和提交顺序",
+    "pitfall": "把复现与修复混在一个提交里",
+    "action": "拆成能逐步核查的提交，先展示失败复现，再证明修复有效。",
+    "scenario": "bug-fix"
+  },
+  "principle-test-behavior-not-implementation": {
+    "group": "verification",
+    "title": "验证外部可见行为",
+    "when": "新增或维护自动测试",
+    "pitfall": "只断言私有函数调用次数",
+    "action": "从公开入口发起操作，断言用户能看到的结果，确保只改内部实现时测试仍通过。",
+    "scenario": "bug-fix"
+  },
+  "principle-explain-the-number": {
+    "group": "verification",
+    "title": "解释测量结果",
+    "when": "汇报性能数字或评测收益",
+    "pitfall": "比较的两次运行工作量不同",
+    "action": "核对两次负载和输出是否一致，找出限制因素，排除缓存预热或少做工作造成的假提速。",
+    "scenario": "perf-issue"
+  },
+  "principle-guard-the-context-window": {
+    "group": "delegation",
+    "title": "控制主会话信息量",
+    "when": "日志、追踪或长文件占满对话",
+    "pitfall": "把整份日志反复贴回主线程",
+    "action": "让子任务提取关键证据，只带回结论、文件位置和必要片段。",
+    "scenario": "trace-forensics"
+  },
+  "principle-never-block-on-the-human": {
+    "group": "delegation",
+    "title": "可逆选择自行推进",
+    "when": "在已授权范围内做可撤销选择",
+    "pitfall": "每次试验前都停下来等确认",
+    "action": "先在授权范围内试验可撤销的方案，展示结果，把不可逆决定留给我。",
+    "scenario": "autonomous-run"
+  },
+  "principle-encode-lessons-in-structure": {
+    "group": "meta",
+    "title": "把反复提醒变成检查",
+    "when": "同一条规则已提醒两次",
+    "pitfall": "往说明文件里继续追加警告",
+    "action": "把这条规则做成自动检查，用以前的反例证明违规时会失败。",
+    "scenario": "authoring-a-skill"
+  }
+}

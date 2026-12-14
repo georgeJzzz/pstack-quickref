@@ -14,3 +14,29 @@
 2. 若升级版本，更新基线，确认中文仓库的翻译清单与英文提交一致。检查环境差异说明和受影响的引用行。同步维护[更新日志](docs/data/changelog.json)。
 3. 人工核对完所有变动后运行 `npm run review:record`，检查核对记录的差异。该命令会重写全部指纹。指纹用于提示内容发生过变化，无法判断语义是否正确。
 4. 再运行 `npm run check:upstream` 和 `npm run verify`。测试环境切换与复制、粘贴完整示例搜索，以及筛选后通过浏览器后退返回先前流程。
+
+## 交互速查
+
+首页可在卡片与列表之间切换。桌面端的卡片会更新右侧详情，窄屏在卡片内展开。可直接分享命令锚点，例如 `/#sharpen`。从目录或试算结果点进技能后，浏览器后退可以恢复本次浏览的输入与筛选。刷新后只恢复地址里的选择和已保存的命令环境。
+
+- [主流程图解](docs/.vitepress/theme/components/GuidePage.vue) 用滚动漂移说明四个教学阶段。它们是本例的讲解顺序，其他任务按各自流程执行。
+- [场景试算](docs/.vitepress/theme/components/ScenarioPage.vue) 在本地匹配任务描述。匹配器不调用模型，输入不写入链接。直接访问 `/scenarios.html#bug-fix` 可以打开示例。
+- [工程原则](docs/.vitepress/theme/components/PrinciplesPage.vue) 支持分类浏览。纠偏句可原样发给代理，切换环境只改变斜杠命令格式。
+
+### 更新内容
+
+| 文件 | 核对要点 |
+| --- | --- |
+| [工具详情](docs/data/tools.json) | 对照各技能的 SKILL.md 核实输入与约束。相似技能用 compare 关联，区别属于选用建议。 |
+| [原则详情](docs/data/principles.json) | 以 poteto-mode 的 Principles 分组和各原则正文为准。scenario 是站内建议，action 是可复制的纠偏措辞。 |
+| [场景](docs/data/scenarios.json) | 按剧本核对 steps 摘要。sample、check、related 是示例、验收建议和相关场景。 |
+| [关系与标签](docs/data/guide.mjs) | 直接或有条件引用沿用 playbooks.json 的 skills 反向查询。让实际调用与建议保持分开。 |
+| [意图规则](docs/data/match.mjs) | 增减剧本时同步更新主要信号、辅助线索和[中英文回归样本](scripts/match-cases.json)。 |
+
+详情数据与对应的命令或剧本一同计算核对指纹。先阅读 `npm run check:upstream` 的差异并核实内容，再按上文记录。切换上游版本时还要检查图解中的条件、锚点和快速试算按钮。
+
+### 验证与截图
+
+运行 `npm run verify` 检查部署子路径、站内数据、引用关系与意图匹配。安装一次 Chromium（`npx playwright install chromium`），随后运行 `npm run test:browser`。浏览器脚本基于刚生成的站点启动临时预览，结束时关闭，截图保存在未纳入版本控制的 `.theme-review/screens/`。
+
+[验证记录](interactive-review.md) 包括原型选择、样本结果和限制。

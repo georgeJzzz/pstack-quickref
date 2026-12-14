@@ -3,6 +3,10 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import baseline from '../docs/data/baseline.json' with { type: 'json' }
 import { stepSource, workflowSources } from '../docs/data/relations.mjs'
 import { formatCommand, searchCommands } from '../docs/data/command-format.mjs'
+import tools from '../docs/data/tools.json' with { type: 'json' }
+import principles from '../docs/data/principles.json' with { type: 'json' }
+import scenarios from '../docs/data/scenarios.json' with { type: 'json' }
+import { groups, correction } from '../docs/data/guide.mjs'
 import { checkReview } from './review.mjs'
 
 const docs = new URL('../docs/', import.meta.url)
@@ -51,7 +55,8 @@ for (const command of commands) {
   for (const root of [zhSkills, enSkills]) {
     assert.ok(article.includes(`href="${root}/${command.id}/SKILL.md"`), `命令来源错误：${command.id}`)
   }
-  const dependencies = [...article.matchAll(/href="#([^"]+)"/g)].map(match => match[1]).filter(id => id !== command.id)
+  const references = article.split('class="references-block"')[1]
+  const dependencies = [...references.matchAll(/href="#([^"]+)"/g)].map(match => match[1]).filter(id => id !== command.id)
   const links = [...command.calls, ...(command.related || [])].map(link => link.id)
   assert.deepEqual(dependencies, links, `${command.id} 的调用与参考链接不一致`)
   assert.ok(links.every(id => ids.includes(id)) && new Set(links).size === links.length, `${command.id} 包含未知或重复的技能`)
@@ -89,10 +94,47 @@ for (const playbook of playbooks) {
     assert.ok(article.includes(`href="${root}/poteto-mode/playbooks/${playbook.id}.md"`), `流程来源错误：${playbook.id}`)
   }
 }
+assert.deepEqual(Object.keys(tools).sort(), commands.filter(c => c.kind === 'tool').map(c => c.id).sort())
+assert.deepEqual(Object.keys(principles).sort(), commands.filter(c => c.kind === 'principle').map(c => c.id).sort())
+assert.deepEqual(Object.keys(scenarios).sort(), [...playbookIds].sort())
+const pages = { '': home, 'playbooks.html': playbooksHtml }
+for (const slug of ['guide', 'scenarios', 'principles']) {
+  const html = await readFile(new URL(slug + '.html', dist), 'utf8')
+  assert.ok(html.includes(baseline.version) && html.includes('aria-label="命令环境"'), slug)
+  pages[slug + '.html'] = html
+}
+for (const [id, info] of Object.entries(tools)) {
+  assert.ok(tools[info.compare] && info.title && info.input && info.output && info.difference, id)
+}
+for (const [id, info] of Object.entries(principles)) {
+  assert.ok(groups[info.group] && info.title && info.when && info.pitfall && info.action && scenarios[info.scenario], id)
+  assert.ok(pages['principles.html'].includes(correction(id)), id)
+}
+for (const [id, info] of Object.entries(scenarios)) {
+  assert.ok(info.steps.length && info.steps.every(Boolean) && info.sample && info.check, id)
+  assert.ok(info.related.length && info.related.every(key => scenarios[key]), id)
+  assert.ok(pages['scenarios.html'].includes(id), id)
+}
 checkReview()
 
 const changelog = JSON.parse(await readFile(new URL('data/changelog.json', docs), 'utf8'))
 const changelogHtml = await readFile(new URL('changelog.html', dist), 'utf8')
+pages['changelog.html'] = changelogHtml
+for (const [path, html] of Object.entries(pages)) {
+  const url = new URL(path, base)
+  if (path) {
+    for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) links.push(new URL(match[1], url))
+  }
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    const link = new URL(href, url)
+    if (link.origin !== base.origin) continue
+    const target = link.pathname.slice(base.pathname.length)
+    assert.ok(link.pathname.startsWith(base.pathname) && Object.hasOwn(pages, target), path + ' → ' + href)
+    const id = link.hash.slice(1)
+    if (!id || (target === 'scenarios.html' && playbookIds.includes(id))) continue
+    assert.ok(pages[target].includes('id="' + id + '"'), '锚点不存在 ' + path + ' → ' + href)
+  }
+}
 const entryTypes = new Set(['site', 'command', 'playbook', 'fix'])
 const changelogIds = changelog.map(entry => entry.id)
 assert.equal(new Set(changelogIds).size, changelogIds.length, '更新记录 id 不应重复')
@@ -114,7 +156,7 @@ for (const file of (await readdir(components)).filter(name => name.endsWith('.vu
   const styles = [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(match => match[1]).join('\n')
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(styles), `${file} 的样式包含硬编码颜色`)
   for (const [, specifier] of source.matchAll(/from '([^']+)'/g)) {
-    const allowed = ['vue', 'vitepress', './HostGuide.vue'].includes(specifier) ||
+    const allowed = ['vue', 'vitepress', './HostGuide.vue', './CopyButton.vue', './CommandDetail.vue'].includes(specifier) ||
       specifier.startsWith('../../../data/') || specifier.startsWith('../composables/')
     assert.ok(allowed, `${file} 导入了不允许的模块：${specifier}`)
   }

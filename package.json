@@ -7,9 +7,11 @@
     "preview": "vitepress preview docs",
     "check:upstream": "node scripts/check-upstream.mjs",
     "review:record": "node scripts/check-upstream.mjs --record",
-    "verify": "vitepress build docs --base /pstack-quickref/ && node scripts/check-site.mjs /pstack-quickref/"
+    "verify": "vitepress build docs --base /pstack-quickref/ && node scripts/check-site.mjs /pstack-quickref/ && node scripts/check-match.mjs",
+    "test:browser": "node scripts/check-browser.mjs"
   },
   "devDependencies": {
+    "playwright": "^1.65.2",
     "vitepress": "1.6.4"
   }
 }

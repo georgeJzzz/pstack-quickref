@@ -1,5 +1,12 @@
 [
   {
+    "id": "interactive-guide",
+    "date": "2026-12-14",
+    "type": "site",
+    "title": "按场景选择流程，按原则纠偏",
+    "summary": "增加主流程图解、本地场景试算和工程原则卡片。命令页可以切换卡片与列表，查看适用条件、选用建议和流程引用。"
+  },
+  {
     "id": "host-and-version",
     "date": "2026-12-14",
     "type": "site",
